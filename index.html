@@ -55,8 +55,8 @@ label{white-space:nowrap}#mem+*,#conn label{white-space:normal}.top .note{flex:1
 #con .strip{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}#con .strip.on{border-color:var(--wave);box-shadow:inset 0 3px 0 var(--wave)}
 #con .strip select{width:100%;min-width:0}#con .go{border:1px solid var(--line);font-weight:600;min-height:52px;font-size:15px}#con .on .go{background:var(--wave);border-color:var(--wave);color:var(--bg)}#con .fx.set{border-color:var(--edge);background:var(--sel);font-weight:600}#con .lp{border:1px solid var(--line);min-height:38px}#con .lp[aria-pressed=true]{border-color:var(--edge);background:var(--sel);font-weight:600}
 #con output,#con .ch{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}#con .ch{display:flex;justify-content:space-between}#con input[type=range]{width:100%;min-width:0;padding:0;border:0;background:none;accent-color:var(--wave)}#con label{display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:13px;white-space:normal}#con input[type=range]{display:block;margin:0;min-height:32px;height:32px}
-#conbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}#conbar label{flex:1 1 220px}#conoff{flex:0 1 auto;border:1px solid var(--rec);color:var(--rec);font-weight:600;min-height:46px;padding:6px 20px}#con h2{margin-bottom:8px}
-@media(max-width:640px){#conoff{flex:1 0 100%}}.phone .seek button{min-height:44px}
+#conbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}#conbar label{flex:1 1 220px}#conbar #busl{flex:0 1 190px}#busfx.set{border-color:var(--edge);background:var(--sel);font-weight:600}#consave,#conload{border:1px solid var(--line);background:var(--panel);min-height:46px}#conoff{flex:0 1 auto;border:1px solid var(--rec);color:var(--rec);font-weight:600;min-height:46px;padding:6px 20px}#con h2{margin-bottom:8px}
+@media(max-width:640px){#conoff{flex:1 0 100%}#conbar #busl{flex:1 0 100%}#consave,#conload{flex:1 1 40%}}.phone .seek button{min-height:44px}
 /* 재생 위치 막대 */
 .list .seek{order:1;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.seek input{padding:0;border:0;background:none;accent-color:var(--wave);min-width:0;cursor:pointer}.seek .bar{flex:1 1 200px;height:32px}.seek .vol{width:90px}.seek output{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px;min-width:92px;text-align:center}
 .seek button{border:1px solid var(--line);background:var(--panel);min-height:36px}.phone .seek .bar{flex:1 0 100%;order:-1}.phone .seek{justify-content:space-between}
@@ -88,7 +88,7 @@ section{border-top:1px solid var(--line);padding-top:12px}#main+#mob+#lib{border
 :root:not(.phone) #edsec{grid-area:ed;gap:7px;overflow-y:auto;border-right:1px solid var(--line)}:root:not(.phone) #right{grid-area:right;gap:8px}
 :root:not(.phone) #ytsec{flex:1;min-height:0;overflow-y:auto;border:0;padding:0 4px 0 0}:root:not(.phone) #fxsec{padding-top:8px}
 :root:not(.phone) #con{grid-area:con;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:8px 12px}
-:root:not(.phone) #con h2{order:1;margin:0;align-self:center}:root:not(.phone) #conbar{order:2;margin:0}:root:not(.phone) #strips{order:3;grid-column:1/-1}:root:not(.phone) #con>.note{display:none!important}
+:root:not(.phone) #con h2{order:1;margin:0;align-self:center}:root:not(.phone) #conbar{order:2;margin:0}:root:not(.phone) #strips{order:3;grid-column:1/-1}:root:not(.phone) #con>.note{order:4;grid-column:1/-1;margin:0!important;font-size:12px}:root:not(.phone) #conbar>button{min-height:32px;padding:4px 14px}:root:not(.phone) #busl select{flex:1;min-width:0}
 :root:not(.phone) #conbar label{flex-direction:row;align-items:center;gap:10px}:root:not(.phone) #conbar input{flex:1}:root:not(.phone) #conoff{min-height:32px;padding:4px 16px}
 :root:not(.phone) #con .strip{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px;padding:8px 10px}:root:not(.phone) #con .strip>:is(.ch,label){grid-column:1/-1}:root:not(.phone) #con .strip>label{order:5;flex-direction:row;align-items:center;gap:8px}:root:not(.phone) #con .strip input{flex:1}
 :root:not(.phone) #con .go,:root:not(.phone) #con .lp{min-height:34px;padding:3px 6px;font-size:13px}:root:not(.phone) #con input[type=range]{min-height:20px;height:20px}
@@ -101,7 +101,7 @@ section{border-top:1px solid var(--line);padding-top:12px}#main+#mob+#lib{border
 :root:not(.phone) #msg:empty{display:none}:root:not(.phone) #fxsel{flex:1 1 120px}:root:not(.phone) #msg:not(:empty){position:fixed;left:50%;bottom:14px;transform:translateX(-50%);max-width:min(620px,90vw)}
 }
 @media(min-width:1100px) and (min-height:590px) and (max-width:1600px){:root:not(.phone) .seek label{display:none}}
-@media(min-width:1100px) and (min-height:590px) and (max-height:680px){:root:not(.phone) #edsec>.note{display:none}:root:not(.phone) #edsec{gap:5px;padding:7px 12px}:root:not(.phone) #edsec .grid>button{min-height:28px}:root:not(.phone) #stage{min-height:70px;flex-basis:70px}:root:not(.phone) #over{height:22px}}
+@media(min-width:1100px) and (min-height:590px) and (max-height:680px){:root:not(.phone) :is(#edsec,#con)>.note{display:none!important}:root:not(.phone) #edsec{gap:5px;padding:7px 12px}:root:not(.phone) #edsec .grid>button{min-height:28px}:root:not(.phone) #stage{min-height:70px;flex-basis:70px}:root:not(.phone) #over{height:22px}}
 @media(min-width:1100px) and (min-height:760px){:root:not(.phone) #con{padding:12px;gap:10px 14px}:root:not(.phone) #con .strip{gap:9px;padding:11px 12px}:root:not(.phone) #con .strip>select{min-height:36px}:root:not(.phone) #con .go,:root:not(.phone) #con .lp{min-height:50px;font-size:15px}:root:not(.phone) #con .strip>label{padding-top:2px}}
 </style></head><body>
 <div id="left">
@@ -119,8 +119,8 @@ section{border-top:1px solid var(--line);padding-top:12px}#main+#mob+#lib{border
 <div id="pubbox" hidden><div class="head"><h2>웹에 올린 녹음</h2><small class="note" id="used" style="margin:0"></small><button id="link"></button></div><ul class="list" id="pub"></ul><button class="more" id="pubmore" hidden></button><p class="note" id="pnone">아직 올린 녹음이 없습니다. 위 목록에서 “웹에 올리기”를 누르면 다른 기기에서도 이 주소로 들을 수 있습니다.</p></div></section>
 </div>
 <section id="con"><h2>콘솔</h2><div class="grid" id="strips"></div>
-<div id="conbar"><label>전체 음량 <input type="range" id="master" min="0" max="1" step="0.01" value="1"></label><button id="conoff">모두 멈춤</button></div>
-<p class="note pc" style="margin:8px 0 0">키보드 1~4로 채널을 틀고 멈춥니다. 0은 모두 멈춤입니다.</p></section>
+<div id="conbar"><label>전체 음량 <input type="range" id="master" min="0" max="1" step="0.01" value="1"></label><label id="busl">전체 효과 <select id="busfx"></select></label><button id="conoff">모두 멈춤</button><button id="consave" hidden>설정 웹에 저장</button><button id="conload" hidden>웹 설정 불러오기</button></div>
+<p class="note" id="connote" style="margin:8px 0 0">전체 음량과 전체 효과는 녹음, 효과음, 편집 화면의 재생에도 적용됩니다. 유튜브에는 음량만 적용됩니다.<span class="pc"> 키보드 1~4로 채널을 틀고 멈추며, 0은 모두 멈춤입니다.</span></p></section>
 <section id="edsec" class="ed">
 <h2 class="ed" id="editor">편집</h2>
 <div class="row ed"><label class="wide">파일 이름 <input id="name" spellcheck="false"></label><span class="note" style="margin:0">MP3 320kbps</span></div>
@@ -159,10 +159,13 @@ bitsperframe:             %d
 "use strict";
 const $=id=>document.getElementById(id),SR=48000,PB=256,BUF=4096*128,APP=/Electron/.test(navigator.userAgent),
  PHONE=!APP&&(/Android|iPhone|iPad|iPod|Mobile/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1));
+/* 화면 공유로 소리까지 받을 수 있는 PC 브라우저는 Chrome 계열뿐이다 */
+const CAPTURE=APP||(!PHONE&&/Chrome\//.test(navigator.userAgent));
 if(PHONE){document.documentElement.classList.add('phone','none');$('open').textContent='녹음·영상 파일 열기';$('mob').hidden=$('yttap').hidden=$('nonem').hidden=false;try{navigator.audioSession.type='playback'}catch(e){}/* iPhone 무음 스위치가 켜져도 들리게 */}
 /* 한도: 한 녹음 10분 = MP3 320kbps 24MB, 웹 전체 900MB (GitHub Pages 사이트 한도 1GB) */
 const LIMIT=600*SR,FILE_MAX=24.5e6,WEB_MAX=900e6;
 $('hint').textContent=APP?'마이크는 사용하지 않습니다.':'공유 창에서 전체 화면을 고르고 “시스템 오디오 공유”를 켜세요. 마이크와 화면은 저장하지 않습니다.';
+if(!CAPTURE&&!PHONE)$('hint').textContent='이 브라우저는 PC 소리를 녹음할 수 없습니다. 녹음할 때만 Edge나 Chrome으로 여세요. 재생, 편집, 콘솔은 여기서도 됩니다.';
 /* 소리는 바뀌지 않는 버퍼에 두고, 편집은 조각 목록(clips)만 바꾼다 → 실행 취소가 가볍다 */
 let mineAll=[],pubAll=[];
 let from='';/* 편집 중인 소리의 유튜브 영상 ID */
@@ -230,9 +233,10 @@ for(const[k,i]of[['a',0],['b',1]]){$(k).onchange=()=>{const v=parse($(k).value);
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||busy||e.target.closest&&e.target.closest('section:not(#edsec)'))return;const c=e.ctrlKey||e.metaKey,k=e.code;let f;if(k==='Space')f=rec?togglePause:togglePlay;else if(!rec&&(k==='Delete'||k==='Backspace'))f=ops.cut;else if(!rec&&c&&k==='KeyZ')f=e.shiftKey?ops.redo:ops.undo;else if(!rec&&c&&k==='KeyY')f=ops.redo;else if(!rec&&c&&k==='KeyA')f=ops.all;else if(!rec&&c&&k==='KeyS')f=()=>len()&&save(false);if(f){e.preventDefault();f()}});
 /* 재생: 1초씩 이어 붙여 예약하므로 긴 녹음도 메모리를 더 쓰지 않는다 */
 let ac;const audio=async()=>{ac=ac||new AudioContext({sampleRate:SR});if(ac.state!=='running')await ac.resume();return ac};
+let edGain=null;const edOut=()=>{if(!edGain){edGain=ac.createGain();edGain.connect(busIn(ac))}edGain.gain.value=masterVol();return edGain};
 const playPos=()=>clamp(Math.round(playing.from+(ac.currentTime-playing.t0)*SR),playing.from,playing.to);
 async function togglePlay(){if(playing)return stopPlay(true);player.pause();if(!len()||rec||busy)return;await audio();if(playing||rec)return;const from=hasSel()?(cur>sel[0]&&cur<sel[1]?cur:sel[0]):cur>=len()?0:cur,to=hasSel()?sel[1]:len();playing={from,to,next:from,t0:ac.currentTime+.06,nodes:new Set()};feed();playing.timer=setInterval(feed,250);ui();tick()}
-function feed(){const p=playing;while(p.next<p.to&&p.t0+(p.next-p.from)/SR<ac.currentTime+3){const n=Math.min(SR,p.to-p.next),d=read(p.next,n),b=ac.createBuffer(2,n,SR);['L','R'].forEach((k,c)=>{const o=b.getChannelData(c);for(let i=0;i<n;i++)o[i]=d[k][i]/32768});const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(p.t0+(p.next-p.from)/SR);p.nodes.add(s);s.onended=()=>p.nodes.delete(s);p.next+=n}if(ac.currentTime>=p.t0+(p.to-p.from)/SR)stopPlay()}
+function feed(){const p=playing;while(p.next<p.to&&p.t0+(p.next-p.from)/SR<ac.currentTime+3){const n=Math.min(SR,p.to-p.next),d=read(p.next,n),b=ac.createBuffer(2,n,SR);['L','R'].forEach((k,c)=>{const o=b.getChannelData(c);for(let i=0;i<n;i++)o[i]=d[k][i]/32768});const s=ac.createBufferSource();s.buffer=b;s.connect(edOut());s.start(p.t0+(p.next-p.from)/SR);p.nodes.add(s);s.onended=()=>p.nodes.delete(s);p.next+=n}if(ac.currentTime>=p.t0+(p.to-p.from)/SR)stopPlay()}
 function stopPlay(keep){if(!playing)return;const p=playing,pos=playPos();clearInterval(p.timer);p.nodes.forEach(n=>n.stop());playing=null;cur=keep&&pos<p.to?pos:p.from===p.to?p.from:hasSel()?sel[0]:keep?pos:p.to>=len()?0:p.to;ui();draw()}
 function tick(){if(!playing)return;const p=playPos();if(!fitted&&(p<view.s||p>view.s+W()*view.spp))pan(p);clock();draw();requestAnimationFrame(tick)}
 $('play').onclick=togglePlay;
@@ -242,7 +246,7 @@ send(){this.port.postMessage({d:this.a,n:this.n},this.a.map(x=>x.buffer));this.a
 process(i){const c=i[0];if(c.length){const m=c[0].length;for(let k=0;k<2;k++){const s=c[k]||c[0],o=this.a[k];for(let j=0;j<m;j++){const v=s[j]*32768;o[this.n+j]=v>32767?32767:v<-32768?-32768:Math.round(v)}}this.n+=m;if(this.n===4096)this.send()}return true}})`;
 $('rec').onclick=()=>rec?stopRec():startRec();
 $('fresh').onclick=()=>{from='';fitted=true;commit([]);stamp();say('비웠습니다. 저장한 녹음은 목록에 그대로 있습니다.')};
-async function startRec(tab){if(len()>=LIMIT)return say('녹음은 한 번에 10분까지입니다. “새로 시작”을 누르거나 일부를 삭제하세요.',true);stopPlay();player.pause();busy=true;ui();let stream;const quit=t=>{if(stream)stream.getTracks().forEach(x=>x.stop());busy=false;ui();if(t)say(t,true)};
+async function startRec(tab){if(!CAPTURE)return say('이 브라우저는 PC 소리를 녹음할 수 없습니다. 녹음은 Edge나 Chrome에서 하세요.',true);if(len()>=LIMIT)return say('녹음은 한 번에 10분까지입니다. “새로 시작”을 누르거나 일부를 삭제하세요.',true);stopPlay();player.pause();busy=true;ui();let stream;const quit=t=>{if(stream)stream.getTracks().forEach(x=>x.stop());busy=false;ui();if(t)say(t,true)};
  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)return quit('이 브라우저에서는 PC 소리를 녹음할 수 없습니다. Windows의 Edge나 Chrome에서 여세요.');
  try{stream=await navigator.mediaDevices.getDisplayMedia({video:tab?{frameRate:1}:{displaySurface:'monitor',frameRate:1},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:2},...(tab?{preferCurrentTab:true,selfBrowserSurface:'include'}:{systemAudio:'include',selfBrowserSurface:'exclude'})})}catch(e){return quit(e.name==='NotAllowedError'&&!APP?'녹음을 시작하지 않았습니다. 화면 공유를 허용해야 소리를 받을 수 있습니다.':'PC 소리를 받지 못했습니다: '+e.message)}
  const tr=stream.getAudioTracks()[0];if(!tr)return quit('소리가 공유되지 않았습니다. 공유 창에서 “'+(tab?'탭':'시스템')+' 오디오 공유”를 켜고 다시 시도하세요.');
@@ -285,19 +289,37 @@ function showPos(k){const l=rowOf(k),b=l&&l.querySelector('.bar');if(!b)return;c
 function seekTo(k,t){const d=secs.get(k)||0;t=clamp(t,0,Math.max(0,d-.05));pos.set(k,t);if(openId===k&&ready===k)player.currentTime=t;showPos(k)}
 player.onloadedmetadata=()=>{const k=openId;if(!k)return;player.loop=loops.has(k);if(isFinite(player.duration))secs.set(k,player.duration);ready=k;const p=pos.get(k)||0;if(p>.05&&p<player.duration-.05)player.currentTime=p;showPos(k)};
 player.ontimeupdate=()=>{if(ready&&ready===openId&&!player.seeking&&!player.ended){pos.set(openId,player.currentTime);showPos(openId)}};
+/* 채널 효과: 소리 → 효과 → 음량. 고르기 전에는 원래 소리를 그대로 낸다 */
+const EFFECTS=[['','효과 없음'],['hall','울림'],['echo','에코'],['bass','저음 강조'],['bright','또렷하게'],['soft','부드럽게'],['radio','라디오']];
+let hallIR=null;function effect(k,kind){const input=k.createGain(),out=k.createGain(),filt=(type,f,g,q)=>{const x=k.createBiquadFilter();x.type=type;x.frequency.value=f;if(g!==undefined)x.gain.value=g;if(q)x.Q.value=q;return x},limit=()=>{const x=k.createDynamicsCompressor();x.threshold.value=-8;x.ratio.value=12;x.attack.value=.003;x.release.value=.15;return x},vol=v=>{const g=k.createGain();g.gain.value=v;return g};
+ if(kind==='hall'){if(!hallIR){const n=Math.round(2.4*k.sampleRate);hallIR=k.createBuffer(2,n,k.sampleRate);for(let c=0;c<2;c++){const d=hallIR.getChannelData(c);let lp=0;for(let i=Math.round(.015*k.sampleRate);i<n;i++){const t=i/n;lp+=(Math.random()*2-1-lp)*(.55-.4*t);d[i]=lp*Math.exp(-6.2*t)}}}const v=k.createConvolver();v.buffer=hallIR;input.connect(vol(.8)).connect(out);input.connect(v).connect(vol(.75)).connect(out)}
+ else if(kind==='echo'){const d=k.createDelay(1),fb=vol(.4);d.delayTime.value=.33;input.connect(vol(.85)).connect(out);input.connect(d);d.connect(filt('lowpass',3800)).connect(fb).connect(d);d.connect(vol(.5)).connect(out)}
+ else if(kind==='bass')input.connect(filt('lowshelf',150,8)).connect(vol(.8)).connect(limit()).connect(vol(.85)).connect(out);
+ else if(kind==='bright')input.connect(filt('lowshelf',180,-3)).connect(filt('peaking',3000,5,.8)).connect(vol(.85)).connect(limit()).connect(out);
+ else if(kind==='soft')input.connect(filt('highshelf',2500,-10)).connect(out);
+ else if(kind==='radio')input.connect(filt('highpass',400,undefined,.9)).connect(filt('lowpass',2800,undefined,.9)).connect(vol(1.5)).connect(limit()).connect(vol(.85)).connect(out);
+ else input.connect(out);return{input,out}}
+/* 전체 출력: 모든 소리 → 전체 효과 → 스피커. 효과를 안 쓰면 브라우저의 기본 재생을 그대로 쓴다 */
+let busFx='',bus=null;const masterVol=()=>+$('master').value;
+function busIn(k){if(!bus){bus={input:k.createGain(),node:null};plugBus(k)}return bus.input}
+function plugBus(k){if(bus.node&&bus.node.kind===busFx)return;const old=bus.node,n=effect(k,busFx);n.kind=busFx;n.out.connect(k.destination);bus.input.connect(n.input);if(old){bus.input.disconnect(old.input);old.out.disconnect()}bus.node=n}
+async function wirePlayer(){if(!fixedVol&&!busFx&&!gain)return;const k=await audio();if(!gain){player.volume=1;gain=k.createGain();gain.connect(busIn(k));k.createMediaElementSource(player).connect(gain);applyVol()}}
+async function setBus(v){busFx=v;$('busfx').value=v;$('busfx').classList.toggle('set',!!v);if(!ac&&!v)return;const k=await audio();busIn(k);plugBus(k);await wirePlayer();for(const c of strips)await c.wire()}
 /* 페이드: 시작 1초, 멈춤 1.5초. iPhone은 volume을 바꿀 수 없어 Web Audio로 조절한다 */
 const inSec=k=>/^s:?fx-(?!applause)/.test(k)?0:/^s:?fanfare/.test(k)?.2:1;
 let level=0,vol=1,leaving=false,rampT=null,gain=null;const fixedVol=(()=>{const a=new Audio();a.volume=.5;return a.volume!==.5})();
-const applyVol=()=>{if(gain)gain.gain.value=level*vol;else try{player.volume=clamp(level*vol,0,1)}catch(e){}};
+const applyVol=()=>{const v=clamp(level*vol*masterVol(),0,1);if(gain)gain.gain.value=v;else try{player.volume=v}catch(e){}};
 function ramp(to,sec,done){clearInterval(rampT);const a=level,t0=performance.now();rampT=setInterval(()=>{const x=Math.min(1,(performance.now()-t0)/1000/sec);level=a+(to-a)*x;applyVol();if(x===1){clearInterval(rampT);if(done)done()}},25)}
 player.onplaying=()=>{if(!leaving&&level<1)ramp(1,inSec(openId||'')||.01)};
 function fadeStop(){if(player.paused)return;if(leaving||level<.02)return player.pause();leaving=true;player.onplay();ramp(0,1.5,()=>player.pause())}
-async function begin(){leaving=false;clearInterval(rampT);if(player.paused)level=inSec(openId||'')?0:1;if(fixedVol){const c=await audio();if(!gain){gain=c.createGain();c.createMediaElementSource(player).connect(gain).connect(c.destination)}}applyVol();if(!player.paused){ramp(1,.4);return player.onplay()}return player.play()}
+async function begin(){leaving=false;clearInterval(rampT);if(player.paused)level=inSec(openId||'')?0:1;if(fixedVol||busFx||gain)await wirePlayer();applyVol();if(!player.paused){ramp(1,.4);return player.onplay()}return player.play()}
 let saved=null,storing=0,openId=null,srcUrl=null;
 const db=new Promise((ok,no)=>{const q=indexedDB.open('pc-sound',1);q.onupgradeneeded=()=>q.result.createObjectStore('rec',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});db.catch(()=>{});
 const tx=async(mode,f)=>{const d=await db;return new Promise((ok,no)=>{const t=d.transaction('rec',mode),q=f(t.objectStore('rec'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error||new Error('저장 공간 오류'))})};
+/* Safari의 개인정보 보호 창처럼 Blob을 저장하지 못하는 브라우저에서는 바이트로 저장한다 */
+const putRec=async it=>{try{await tx('readwrite',s=>s.put(it))}catch(e){if(e&&e.name==='QuotaExceededError')throw e;const{blob,...x}=it,buf=await blob.arrayBuffer();await tx('readwrite',s=>s.put({...x,buf}))}},asBlob=x=>x&&!x.blob&&x.buf?{...x,blob:new Blob([x.buf],{type:'audio/mpeg'})}:x;
 async function keep(id){const yt=from,c=clips,n=len(c),name=$('name').value.trim()||'PC소리';if(!n)return;storing++;const base=$('msg').textContent;
- try{const blob=await encode(0,n,c,x=>{if(!rec&&!busy&&!playing)say(`목록에 저장하는 중 ${Math.round(x*100)}%`)});const old=id&&await tx('readonly',s=>s.get(id));const it={id:id||Date.now(),name:old?old.name:name,at:old?old.at:Date.now(),sec:n/SR,blob,yt:yt||(old&&old.yt)||''};await tx('readwrite',s=>s.put(it));if(clips===c){saved={id:it.id,clips:c};dirty=false}if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});if(!rec)say('목록에 저장했습니다: '+it.name,false);if(/거의 없습니다|한도인/.test(base)&&!rec)say(base+(base.includes('한도인')?' 목록에 저장했습니다.':''),base.includes('거의'))}
+ try{const blob=await encode(0,n,c,x=>{if(!rec&&!busy&&!playing)say(`목록에 저장하는 중 ${Math.round(x*100)}%`)});const old=id&&await tx('readonly',s=>s.get(id));const it={id:id||Date.now(),name:old?old.name:name,at:old?old.at:Date.now(),sec:n/SR,blob,yt:yt||(old&&old.yt)||''};await putRec(it);if(clips===c){saved={id:it.id,clips:c};dirty=false}if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});if(!rec)say('목록에 저장했습니다: '+it.name,false);if(/거의 없습니다|한도인/.test(base)&&!rec)say(base+(base.includes('한도인')?' 목록에 저장했습니다.':''),base.includes('거의'))}
  catch(e){say('목록에 저장하지 못했습니다. MP3 내려받기로 저장하세요. ('+(e&&e.message)+')',true)}storing--;list()}
 $('keep').onclick=()=>keep();
 const el=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
@@ -319,7 +341,7 @@ function rename(r,li){const n=li.querySelector('.nm');if(n.querySelector('input'
  const end=async ok=>{if(done)return;done=true;const v=i.value.trim();if(ok&&v&&v!==r.name){try{const it=await tx('readonly',s=>s.get(r.id));if(it)await tx('readwrite',s=>s.put({...it,name:v}));say('이름을 바꿨습니다: '+v)}catch(e){say('이름을 바꾸지 못했습니다.',true)}}list()};
  i.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter')end(true);if(e.key==='Escape')end(false)};i.onblur=()=>end(true)}
 function orig(yt,li){if(/^[\w-]{11}$/.test(yt||'')){li.classList.add('hasyt');li.append(el('a',{className:'orig',textContent:'유튜브 원본',href:'https://www.youtube.com/watch?v='+yt,target:'_blank',rel:'noopener',title:'녹음한 원본 영상을 유튜브에서 엽니다'}))}return li}
-async function list(){let a;try{a=await tx('readonly',s=>s.getAll())}catch(e){$('none').textContent='이 브라우저에서는 목록에 보관할 수 없습니다. 녹음 뒤 MP3 내려받기로 저장하세요.';return}
+async function list(){let a;try{a=(await tx('readonly',s=>s.getAll())).map(asBlob).filter(x=>x.blob)}catch(e){$('none').textContent='이 브라우저에서는 목록에 보관할 수 없습니다. 녹음 뒤 MP3 내려받기로 저장하세요.';return}
  a.sort((x,y)=>y.id-x.id);mineAll=a;conFill();$('none').hidden=a.length>0;$('mine').querySelectorAll('a').forEach(x=>URL.revokeObjectURL(x.href));
  $('mine').replaceChildren(...fold('mine',a.map(r=>{const seen=!r.yt&&ytMine().find(x=>!x.list&&x.name&&ytClean(x.name)===r.name),yt=r.yt||(seen?seen.id:'');const file=r.name.replace(/[\\/:*?"<>|]/g,'_')+'.mp3',del=el('button',{textContent:'삭제'});del.onclick=async()=>{if(del.className){if(openId==='m'+r.id){player.pause();player.removeAttribute('src');openId=ready=null}if(saved&&saved.id===r.id){saved=null}await tx('readwrite',s=>s.delete(r.id));say('삭제했습니다: '+r.name);return list()}del.className='sure';del.textContent='정말 삭제';setTimeout(()=>{del.className='';del.textContent='삭제'},3000)};
   return orig(yt,row('m'+r.id,r.name,`${new Date(r.at).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'})} · ${fmt(r.sec*SR).slice(0,-4)} · ${size(r.blob.size)}`,()=>URL.createObjectURL(r.blob),()=>load(new File([r.blob],file),yt),[el('button',{textContent:'이름 바꾸기',onclick:e=>rename(r,e.target.closest('li'))}),...(REPO?[el('button',{textContent:'웹에 올리기',disabled:!!sending,onclick:()=>upload(r,yt)})]:[]),dl(file,URL.createObjectURL(r.blob)),del],r.sec))}),list));player.onpause()}
@@ -390,7 +412,7 @@ function ytOpen(v,title){stopPlay(true);player.pause();ytNow=v;ytName='';ytTitle
 $('ytx').onclick=ytClose;function ytClose(){ytf=null;ytNow=null;$('ytf').replaceChildren();$('ytbox').hidden=true;ytList()}
 $('ytrec').onclick=()=>{if(rec||busy)return;ytDo('pauseVideo');if(len()&&!dirty){clips=[];undo=[];redo=[];sel=[0,0];cur=0}if(ytName)$('name').value=ytName;startRec(true)};
 addEventListener('message',e=>{if(!ytf||e.origin!==YT||e.source!==ytf.contentWindow)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}if(!d||!d.event)return;
- if(!ytf.ready){ytf.ready=true;if(ytNow.list&&ytLoop)ytDo('setLoop',true);for(const n of['onStateChange','onError'])ytSend({event:'command',func:'addEventListener',args:[n]})}
+ if(!ytf.ready){ytf.ready=true;if(masterVol()<1)ytDo('setVolume',Math.round(masterVol()*100));if(ytNow.list&&ytLoop)ytDo('setLoop',true);for(const n of['onStateChange','onError'])ytSend({event:'command',func:'addEventListener',args:[n]})}
  const i=d.info,st=d.event==='onStateChange'?i:i&&typeof i==='object'?i.playerState:undefined;
  if(i&&typeof i==='object'&&(Array.isArray(i.playlist)||(i.playlistIndex!==undefined&&ytIds.length)))ytPlaylist(Array.isArray(i.playlist)?i.playlist:null,i.playlistIndex);
  const t=i&&i.videoData&&i.videoData.title;if(t&&t!==ytTitle){ytTitle=t;ytName=ytClean(t);$('yttitle').firstChild.textContent=t;const c=i.videoData.video_id;if(c)ytSetT(c,t);const m=ytMine().find(x=>ytKey(x)===ytKey(ytNow));if(m&&!ytNow.list&&m.name!==t)ytRename(ytNow,t);else if(m&&ytNow.list&&!m.name)ytRename(ytNow,'재생목록: '+t)}
@@ -406,38 +428,35 @@ function showFx(){const[id,name,info,sec]=FX.flatMap(g=>g[1]).find(x=>x[0]===$('
  const li=row(key,name,info,()=>u,async()=>{try{const x=await fetch(u);if(!x.ok)throw 0;load(new File([await x.blob()],name+'.mp3'))}catch(e){say('효과음을 불러오지 못했습니다. 인터넷 연결을 확인하세요.',true)}},more,sec);li.querySelector('.nm').remove();$('fx').replaceChildren(li)}
 $('fxsel').onchange=showFx;showFx();
 /* 콘솔: 채널마다 따로 재생하므로 여러 소리를 겹쳐 틀 수 있다 */
-const conSave=()=>{try{localStorage.setItem('console',JSON.stringify({master:+$('master').value,ch:strips.map(c=>({v:c.want,vol:+c.fader.value,loop:c.a.loop,fx:c.kind}))}))}catch(e){}};
+const conNow=()=>({master:masterVol(),fx:busFx,ch:strips.map(c=>({v:c.want,vol:+c.fader.value,loop:c.a.loop,fx:c.kind}))}),conSave=()=>{try{localStorage.setItem('console',JSON.stringify(conNow()))}catch(e){}};
+const kinds=v=>EFFECTS.some(e=>e[0]===v)?v:'',num=v=>clamp(isFinite(v)?+v:1,0,1);
+function conApply(o){if(!o||!Array.isArray(o.ch))return false;$('master').value=num(o.master);strips.forEach((c,i)=>{const x=o.ch[i]||{};c.stop(true);c.fader.value=num(x.vol);c.a.loop=!!x.loop;loopText(c.lp,c.a.loop);c.kind=kinds(x.fx);c.fx.value=c.kind;c.want=typeof x.v==='string'&&/^[smp]:/.test(x.v)?x.v:'';c.fill();if(c.gain)c.wire()});busFx=kinds(o.fx);$('busfx').value=busFx;$('busfx').classList.toggle('set',!!busFx);if(ac)setBus(busFx);applyMaster();return true}
+const conFile=async()=>{const f=await gh('/contents/console.json');return{sha:f.sha,data:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}};
+async function conUpload(){if(!token())return connect(conUpload);const o=conNow(),local=o.ch.map((c,i)=>c.v.startsWith('m:')?i+1:0).filter(Boolean);if(local.length)return say(`채널 ${local.join(', ')}의 녹음은 이 브라우저에만 있습니다. 그 녹음을 먼저 웹에 올리고, 채널에서 “웹에 올린 녹음”으로 다시 고른 뒤 저장하세요.`,true);
+ $('consave').disabled=true;try{let sha;try{sha=(await conFile()).sha}catch(e){if(e.status!==404&&e.status)throw e}await gh('/contents/console.json',{method:'PUT',body:JSON.stringify({message:'콘솔 설정 저장',content:btoa(JSON.stringify(o).replace(/[\u0080-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))),...(sha?{sha}:{})})});say('콘솔 설정을 웹에 저장했습니다. 다른 PC에서 “웹 설정 불러오기”를 누르세요.')}catch(e){say('설정을 저장하지 못했습니다. '+why(e),true)}$('consave').disabled=false}
+async function conDownload(first){try{const f=await conFile();if(!pubAll.length)pubAll=(await webFiles()).reverse();if(!conApply(f.data))throw new Error();conSave();const miss=f.data.ch.map((c,i)=>c.v&&!strips[i].has?i+1:0).filter(Boolean);say(miss.length?`설정을 불러왔지만 채널 ${miss.join(', ')}의 소리는 웹에 없습니다.`:'웹에 저장한 콘솔 설정을 불러왔습니다.',miss.length>0)}catch(e){if(!first)say(e.status===404?'웹에 저장한 콘솔 설정이 없습니다. 쓰던 PC에서 “설정 웹에 저장”을 먼저 누르세요.':'설정을 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.',true)}}
 const conOpts=()=>[...FX.map(([g,a])=>[g,a.map(x=>['s:'+x[0],x[1]])]),['녹음 목록',mineAll.map(x=>['m:'+x.id,x.name])],['웹에 올린 녹음',pubAll.map(f=>['p:'+f.name,f.name.replace(/ \[yt [\w-]{11}\](?=\.\w+$)/,'').replace(/\.[^.]+$/,'')])]].filter(g=>g[1].length);
-/* 채널 효과: 소리 → 효과 → 음량. 고르기 전에는 원래 소리를 그대로 낸다 */
-const EFFECTS=[['','효과 없음'],['hall','울림'],['echo','에코'],['bass','저음 강조'],['bright','또렷하게'],['soft','부드럽게'],['radio','라디오']];
-let hallIR=null;function effect(k,kind){const input=k.createGain(),out=k.createGain(),filt=(type,f,g,q)=>{const x=k.createBiquadFilter();x.type=type;x.frequency.value=f;if(g!==undefined)x.gain.value=g;if(q)x.Q.value=q;return x},limit=()=>{const x=k.createDynamicsCompressor();x.threshold.value=-8;x.ratio.value=12;x.attack.value=.003;x.release.value=.15;return x},vol=v=>{const g=k.createGain();g.gain.value=v;return g};
- if(kind==='hall'){if(!hallIR){const n=Math.round(2.4*k.sampleRate);hallIR=k.createBuffer(2,n,k.sampleRate);for(let c=0;c<2;c++){const d=hallIR.getChannelData(c);let lp=0;for(let i=Math.round(.015*k.sampleRate);i<n;i++){const t=i/n;lp+=(Math.random()*2-1-lp)*(.55-.4*t);d[i]=lp*Math.exp(-6.2*t)}}}const v=k.createConvolver();v.buffer=hallIR;input.connect(vol(.8)).connect(out);input.connect(v).connect(vol(.75)).connect(out)}
- else if(kind==='echo'){const d=k.createDelay(1),fb=vol(.4);d.delayTime.value=.33;input.connect(vol(.85)).connect(out);input.connect(d);d.connect(filt('lowpass',3800)).connect(fb).connect(d);d.connect(vol(.5)).connect(out)}
- else if(kind==='bass')input.connect(filt('lowshelf',150,8)).connect(vol(.8)).connect(limit()).connect(vol(.85)).connect(out);
- else if(kind==='bright')input.connect(filt('lowshelf',180,-3)).connect(filt('peaking',3000,5,.8)).connect(vol(.85)).connect(limit()).connect(out);
- else if(kind==='soft')input.connect(filt('highshelf',2500,-10)).connect(out);
- else if(kind==='radio')input.connect(filt('highpass',400,undefined,.9)).connect(filt('lowpass',2800,undefined,.9)).connect(vol(1.5)).connect(limit()).connect(vol(.85)).connect(out);
- else input.connect(out);return{input,out}}
 function strip(i,o){const a=new Audio();a.preload='metadata';a.loop=!!o.loop;const c={a,want:o.v||'',has:null,url:null,lv:0,out:false,t:null,gain:null,src:null,node:null,kind:o.fx||''};
- c.wire=async()=>{if(!fixedVol&&!c.kind&&!c.gain)return;const k=await audio();if(!c.gain){a.volume=1;c.gain=k.createGain();c.gain.connect(k.destination);c.src=k.createMediaElementSource(a)}if(c.node&&c.node.kind===c.kind)return;const old=c.node,n=effect(k,c.kind);n.kind=c.kind;n.out.connect(c.gain);c.src.connect(n.input);if(old){c.src.disconnect(old.input);old.out.disconnect()}c.node=n;c.apply()};
+ c.wire=async()=>{if(!fixedVol&&!c.kind&&!busFx&&!c.gain)return;const k=await audio();if(!c.gain){a.volume=1;c.gain=k.createGain();c.gain.connect(busIn(k));c.src=k.createMediaElementSource(a)}if(c.node&&c.node.kind===c.kind)return;const old=c.node,n=effect(k,c.kind);n.kind=c.kind;n.out.connect(c.gain);c.src.connect(n.input);if(old){c.src.disconnect(old.input);old.out.disconnect()}c.node=n;c.apply()};
  c.sel=el('select');c.sel.setAttribute('aria-label',`채널 ${i+1} 소리`);c.fx=el('select',{className:'fx'});c.fx.setAttribute('aria-label',`채널 ${i+1} 효과`);c.fx.append(...EFFECTS.map(([v,t])=>el('option',{value:v,textContent:t})));c.fx.value=c.kind;c.fx.onchange=()=>{c.kind=c.fx.value;c.wire();conSave()};c.go=el('button',{className:'go'});c.lp=el('button',{className:'lp'});c.time=el('output');c.fader=el('input',{type:'range',min:0,max:1,step:.01,value:o.vol===undefined?1:o.vol});c.fader.setAttribute('aria-label',`채널 ${i+1} 음량`);
  c.box=el('div',{className:'strip'},el('div',{className:'ch'},el('span',{textContent:'채널 '+(i+1)}),c.time),c.sel,c.fx,c.go,c.lp,el('label',{},'음량',c.fader));
- c.apply=()=>{const v=clamp(c.lv*c.fader.value*$('master').value,0,1);if(c.gain)c.gain.gain.value=v;else try{a.volume=v}catch(e){}};
+ c.apply=()=>{const v=clamp(c.lv*c.fader.value*masterVol(),0,1);if(c.gain)c.gain.gain.value=v;else try{a.volume=v}catch(e){}};
  c.ramp=(to,sec,done)=>{clearInterval(c.t);const f=c.lv,t0=performance.now();c.t=setInterval(()=>{const x=Math.min(1,(performance.now()-t0)/1000/sec);c.lv=f+(to-f)*x;c.apply();if(x===1){clearInterval(c.t);if(done)done()}},25)};
  c.show=()=>{const on=!a.paused;c.box.classList.toggle('on',on);c.fx.classList.toggle('set',!!c.kind);c.go.textContent=c.out?'줄이는 중…':on?'❚❚ 멈춤':'▶ 재생';c.go.setAttribute('aria-label',`채널 ${i+1} `+(on?'멈춤':'재생'));c.go.disabled=!c.want;const d=isFinite(a.duration)?a.duration:0;c.time.textContent=c.want&&d?mmss(a.currentTime)+' / '+mmss(d):''};
  c.stop=now=>{if(a.paused)return;if(now||c.out||c.lv<.02)return a.pause();c.out=true;c.show();c.ramp(0,1.5,()=>a.pause())};
- c.play=async()=>{if(!c.want)return;if(!a.paused)return c.stop();c.out=false;c.lv=inSec(c.want)?0:1;a.currentTime=0;await c.wire();c.apply();a.play().catch(e=>{if(e.name==='NotAllowedError')say('재생을 한 번 더 누르세요.');else if(e.name!=='AbortError'&&!c.retry)say(`채널 ${i+1}의 소리를 재생하지 못했습니다.`,true)})};
+ c.play=async()=>{if(!c.want)return;if(!a.paused)return c.stop();c.out=false;c.lv=inSec(c.want)?0:1;a.currentTime=0;if(fixedVol||c.kind||busFx||c.gain)await c.wire();c.apply();a.play().catch(e=>{if(e.name==='NotAllowedError')say('재생을 한 번 더 누르세요.');else if(e.name!=='AbortError'&&!c.retry)say(`채널 ${i+1}의 소리를 재생하지 못했습니다.`,true)})};
  c.set=v=>{if(v===c.has)return;a.pause();c.want=c.has=v;c.retry=null;if(c.url)URL.revokeObjectURL(c.url);c.url=null;const id=v.slice(2);
   if(v[0]==='s')a.src=`sounds/${id}.mp3?v=5`;else if(v[0]==='m'){const x=mineAll.find(x=>x.id===+id);a.src=c.url=URL.createObjectURL(x.blob)}else if(v[0]==='p'){c.retry=pubAll.find(f=>f.name===id);a.src='recordings/'+encodeURIComponent(id)}else a.removeAttribute('src');c.show()};
  c.fill=()=>{const g=conOpts(),ok=g.some(x=>x[1].some(y=>y[0]===c.want));c.sel.replaceChildren(el('option',{value:'',textContent:'비어 있음'}),...g.map(([n,xs])=>{const o=el('optgroup',{label:n});o.append(...xs.map(([v,t])=>el('option',{value:v,textContent:t})));return o}));c.sel.value=ok?c.want:'';if(ok)c.set(c.want);else if(c.has){c.set('')}c.show()};
  a.onplaying=()=>{if(!c.out&&c.lv<1)c.ramp(1,inSec(c.want)||.01)};a.onplay=c.show;a.ontimeupdate=a.onloadedmetadata=c.show;a.onpause=a.onended=()=>{clearInterval(c.t);c.out=false;c.lv=0;c.show()};
  a.onerror=async()=>{const f=c.retry;c.retry=null;if(!f)return;const on=!a.paused;try{const b=await grab(f);if(c.want!=='p:'+f.name)return;a.src=c.url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));if(on)a.play().catch(()=>{})}catch(e){say(`채널 ${i+1}의 소리를 불러오지 못했습니다.`,true)}};
  c.sel.onchange=()=>{c.set(c.sel.value);conSave()};c.go.onclick=c.play;c.fader.oninput=c.apply;c.fader.onchange=conSave;c.lp.onclick=()=>{a.loop=!a.loop;loopText(c.lp,a.loop);conSave()};loopText(c.lp,a.loop);return c}
-const conOld=(()=>{try{return JSON.parse(localStorage.getItem('console'))||{}}catch(e){return{}}})();if(conOld.master!==undefined)$('master').value=conOld.master;
+const conOld=(()=>{try{return JSON.parse(localStorage.getItem('console'))||{}}catch(e){return{}}})();if(conOld.master!==undefined)$('master').value=num(conOld.master);busFx=kinds(conOld.fx);
 const strips=['s:drumroll-30','s:fanfare-1','s:fx-applause','s:fx-correct'].map((v,i)=>strip(i,(conOld.ch||[])[i]||{v}));$('strips').append(...strips.map(c=>c.box));function conFill(){strips.forEach(c=>c.fill())}
-$('master').oninput=()=>strips.forEach(c=>c.apply());$('master').onchange=conSave;
+const applyMaster=()=>{strips.forEach(c=>c.apply());applyVol();if(edGain)edGain.gain.value=masterVol();ytDo('setVolume',Math.round(masterVol()*100))};$('master').oninput=applyMaster;$('busfx').append(...EFFECTS.map(([v,t])=>el('option',{value:v,textContent:t})));$('busfx').onchange=()=>{setBus($('busfx').value);conSave()};$('master').onchange=conSave;
 const allOff=()=>{strips.forEach(c=>c.stop());fadeStop();stopPlay(true);ytDo('pauseVideo')};$('conoff').onclick=allOff;
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||(e.target.tagName==='INPUT'&&e.target.type!=='range')||e.target.tagName==='SELECT')return;const m=e.code.match(/^(?:Digit|Numpad)([0-4])$/);if(m){e.preventDefault();+m[1]?strips[m[1]-1].play():allOff()}});
-conFill();list();published();ytList();ytFetch();
+$('busfx').value=busFx;$('busfx').classList.toggle('set',!!busFx);if(REPO){$('consave').hidden=$('conload').hidden=false;$('consave').onclick=conUpload;$('conload').onclick=()=>conDownload()}
+conFill();list();published();ytList();ytFetch();if(REPO&&!conOld.ch)conDownload(true);
 new ResizeObserver(()=>{if(fitted)fit();draw()}).observe($('stage'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{colors();draw()});ui();
 </script></body></html>
