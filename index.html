@@ -318,10 +318,10 @@ addEventListener('message',e=>{if(!ytf||e.origin!==YT||e.source!==ytf.contentWin
  if(st===1&&rec&&rec.tab)rec.played=true;if(st===0&&rec&&rec.tab&&rec.played)stopRec();
  if(d.event==='onError'){if(rec&&rec.tab)stopRec();else if(ytIds.length&&ytAt<ytIds.length-1){say(`${ytAt+1}번째 영상은 여기서 재생할 수 없어 다음으로 넘어갑니다.`);return ytDo('nextVideo')}say('유튜브 밖에서 재생할 수 없거나, 비공개이거나, 없는 영상입니다. “유튜브에서 열기”로 보세요.',true)}});
 /* 효과음: sounds 폴더. */
-const FX=[['시상 전 작은북',[['drumroll-30','작은북 30초','잔잔하게 시작해 점점 고조'],['drumroll-45','작은북 45초','잔잔하게 시작해 점점 고조'],['drumroll-60','작은북 60초','잔잔하게 시작해 점점 고조']]],
+const FX=[['시상 전 큰북',[['drumroll-30','큰북 30초','낮은 큰북이 점차 빨라짐'],['drumroll-45','큰북 45초','낮은 큰북이 점차 빨라짐'],['drumroll-60','큰북 60초','낮은 큰북이 점차 빨라짐']]],
  ['수상 빵빠레',[['fanfare-1','정통 트럼펫','9초 · 셋잇단 신호와 화음 마무리'],['fanfare-2','짧은 팡파르','5초 · 이름을 부른 직후'],['fanfare-3','웅장한 시상식','13초 · 느린 금관과 팀파니'],['fanfare-4','게임 클리어','5초 · 통통 튀는 전자음'],['fanfare-5','반짝이는 축하','9초 · 하프와 종소리']]]];
 $('fxsel').append(...FX.map(([g,a])=>{const o=el('optgroup',{label:g});o.append(...a.map(x=>el('option',{value:x[0],textContent:x[1]})));return o}));
-function showFx(){const[id,name,info]=FX.flatMap(g=>g[1]).find(x=>x[0]===$('fxsel').value),u=`sounds/${id}.mp3?v=4`,key='s'+id,more=[dl(name+'.mp3',u)];
+function showFx(){const[id,name,info]=FX.flatMap(g=>g[1]).find(x=>x[0]===$('fxsel').value),u=`sounds/${id}.mp3?v=5`,key='s'+id,more=[dl(name+'.mp3',u)];
  if(openId&&openId[0]==='s'&&openId!==key){player.pause();player.removeAttribute('src');player.remove();openId=null}
  const li=row(key,name,info,()=>u,async()=>{try{const x=await fetch(u);if(!x.ok)throw 0;load(new File([await x.blob()],name+'.mp3'))}catch(e){say('효과음을 불러오지 못했습니다. 인터넷 연결을 확인하세요.',true)}},more);li.querySelector('.nm').remove();$('fx').replaceChildren(li)}
 $('fxsel').onchange=showFx;showFx();
