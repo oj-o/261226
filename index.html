@@ -19,7 +19,7 @@ input,select{background:var(--panel);border:1px solid var(--line);border-radius:
 #save{background:var(--ink);color:var(--bg)}
 #save:hover:not(:disabled){background:var(--wave)}
 #name{width:230px}
-#stage{flex:0 0 260px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#stage{flex:0 0 180px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 #wave{position:absolute;inset:0;width:100%;height:100%;cursor:text;touch-action:pan-y}
 #over{display:block;width:100%;height:44px;background:var(--panel);border:1px solid var(--line);border-radius:8px;touch-action:pan-y;cursor:grab}
 #empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--dim);padding:20px;pointer-events:none}
@@ -47,13 +47,13 @@ h2{font-size:15px;font-weight:600;margin:0 0 4px}
 @media(max-width:640px),(pointer:coarse){button,.list a,select,input:not([type=checkbox]){min-height:44px}.list a{display:inline-flex;align-items:center}input:not([type=checkbox]),select{font-size:16px}#mem{width:22px;height:22px}}
 @media(max-width:640px){body{padding:12px max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 #name{width:100%}.top .push{width:100%}.top label{flex:1 1 100%}.top .push .out,#save{flex:1 1 auto}.push{margin-left:0}
-#yt label{flex-basis:100%}#fxsel{flex:1 1 200px}#stage{flex:0 0 220px}
+#yt label{flex-basis:100%}#fxsel{flex:1 1 200px}#stage{flex:0 0 160px}
 label{white-space:nowrap}#mem+*,#conn label{white-space:normal}.top .note{flex:1 0 100%}#url{flex:1 1 0}.ed .push{width:100%}.ed .push>label:has(.t){flex:1 1 40%;min-width:0}.ed .t{width:100%;min-width:0;padding:5px 6px}#zin,#zout{min-width:44px}#ytbox iframe{width:100%}.phone #open{width:100%;background:var(--ink);color:var(--bg);font-weight:600}}
 
 .grid>[aria-pressed=true],.list .act>[aria-pressed=true]{border-color:var(--edge);background:var(--sel);font-weight:600}
 /* 콘솔 */
 #con .strip{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}#con .strip.on{border-color:var(--wave);box-shadow:inset 0 3px 0 var(--wave)}
-#con .strip select{width:100%;min-width:0}#con .go{border:1px solid var(--line);font-weight:600;min-height:52px;font-size:15px}#con .on .go{background:var(--wave);border-color:var(--wave);color:var(--bg)}#con .lp{border:1px solid var(--line);min-height:38px}#con .lp[aria-pressed=true]{border-color:var(--edge);background:var(--sel);font-weight:600}
+#con .strip select{width:100%;min-width:0}#con .go{border:1px solid var(--line);font-weight:600;min-height:52px;font-size:15px}#con .on .go{background:var(--wave);border-color:var(--wave);color:var(--bg)}#con .fx.set{border-color:var(--edge);background:var(--sel);font-weight:600}#con .lp{border:1px solid var(--line);min-height:38px}#con .lp[aria-pressed=true]{border-color:var(--edge);background:var(--sel);font-weight:600}
 #con output,#con .ch{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}#con .ch{display:flex;justify-content:space-between}#con input[type=range]{width:100%;min-width:0;padding:0;border:0;background:none;accent-color:var(--wave)}#con label{display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:13px;white-space:normal}#con input[type=range]{display:block;margin:0;min-height:32px;height:32px}
 #conbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}#conbar label{flex:1 1 220px}#conoff{flex:0 1 auto;border:1px solid var(--rec);color:var(--rec);font-weight:600;min-height:46px;padding:6px 20px}#con h2{margin-bottom:8px}
 @media(max-width:640px){#conoff{flex:1 0 100%}}.phone .seek button{min-height:44px}
@@ -82,7 +82,7 @@ section{border-top:1px solid var(--line);padding-top:12px}#main+#mob+#lib{border
 
 /* PC: 한 화면에 모두. 왼쪽 녹음, 가운데 편집, 오른쪽 유튜브·효과음, 아래 콘솔. 긴 목록은 칸 안에서만 움직인다 */
 @media(min-width:1100px) and (min-height:590px){
-:root:not(.phone) body{display:grid;height:100vh;min-height:0;overflow:hidden;grid-template-columns:minmax(330px,27fr) minmax(420px,44fr) minmax(330px,29fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"left ed right" "left con con";gap:0;padding:0;font-size:13px}
+:root:not(.phone) body{display:grid;height:100vh;min-height:0;overflow:hidden;grid-template-columns:minmax(320px,29fr) minmax(400px,38fr) minmax(330px,33fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"left ed right" "con con con";gap:0;padding:0;font-size:13px}
 :root:not(.phone) :is(#left,#right,#edsec,#con){padding:10px 12px;border:0;min-height:0}
 :root:not(.phone) #left{grid-area:left;border-right:1px solid var(--line);gap:8px}:root:not(.phone) #lib{flex:1;min-height:0;overflow-y:auto;border:0;padding:0 4px 0 0}
 :root:not(.phone) #edsec{grid-area:ed;gap:7px;overflow-y:auto;border-right:1px solid var(--line)}:root:not(.phone) #right{grid-area:right;gap:8px}
@@ -90,7 +90,7 @@ section{border-top:1px solid var(--line);padding-top:12px}#main+#mob+#lib{border
 :root:not(.phone) #con{grid-area:con;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:8px 12px}
 :root:not(.phone) #con h2{order:1;margin:0;align-self:center}:root:not(.phone) #conbar{order:2;margin:0}:root:not(.phone) #strips{order:3;grid-column:1/-1}:root:not(.phone) #con>.note{display:none!important}
 :root:not(.phone) #conbar label{flex-direction:row;align-items:center;gap:10px}:root:not(.phone) #conbar input{flex:1}:root:not(.phone) #conoff{min-height:32px;padding:4px 16px}
-:root:not(.phone) #con .strip{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:5px 6px;padding:7px 8px}:root:not(.phone) #con .strip>:is(.ch,select,label){grid-column:1/-1}:root:not(.phone) #con .strip>label{order:5;flex-direction:row;align-items:center;gap:8px}:root:not(.phone) #con .strip input{flex:1}
+:root:not(.phone) #con .strip{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px;padding:8px 10px}:root:not(.phone) #con .strip>:is(.ch,label){grid-column:1/-1}:root:not(.phone) #con .strip>label{order:5;flex-direction:row;align-items:center;gap:8px}:root:not(.phone) #con .strip input{flex:1}
 :root:not(.phone) #con .go,:root:not(.phone) #con .lp{min-height:34px;padding:3px 6px;font-size:13px}:root:not(.phone) #con input[type=range]{min-height:20px;height:20px}
 :root:not(.phone) :is(input:not([type=range]),select){padding:4px 7px}:root:not(.phone) button{padding:4px 8px}
 :root:not(.phone) :is(.grid,.list li){gap:5px}:root:not(.phone) :is(.grid>button,.grid>a,.list li>button,.list .act>button,.list .act>a,.list li>.orig){min-height:31px;padding:3px 5px;font-size:12.5px}
@@ -102,6 +102,7 @@ section{border-top:1px solid var(--line);padding-top:12px}#main+#mob+#lib{border
 }
 @media(min-width:1100px) and (min-height:590px) and (max-width:1600px){:root:not(.phone) .seek label{display:none}}
 @media(min-width:1100px) and (min-height:590px) and (max-height:680px){:root:not(.phone) #edsec>.note{display:none}:root:not(.phone) #edsec{gap:5px;padding:7px 12px}:root:not(.phone) #edsec .grid>button{min-height:28px}:root:not(.phone) #stage{min-height:70px;flex-basis:70px}:root:not(.phone) #over{height:22px}}
+@media(min-width:1100px) and (min-height:760px){:root:not(.phone) #con{padding:12px;gap:10px 14px}:root:not(.phone) #con .strip{gap:9px;padding:11px 12px}:root:not(.phone) #con .strip>select{min-height:36px}:root:not(.phone) #con .go,:root:not(.phone) #con .lp{min-height:50px;font-size:15px}:root:not(.phone) #con .strip>label{padding-top:2px}}
 </style></head><body>
 <div id="left">
 <div class="grid" id="main"><button id="rec" class="pc">● 녹음</button><button id="pause" hidden>일시정지</button><button id="open">파일 열기</button><input type="file" id="file" accept="audio/*,video/*,.mp3,.wav,.m4a" hidden></div>
@@ -285,12 +286,13 @@ function seekTo(k,t){const d=secs.get(k)||0;t=clamp(t,0,Math.max(0,d-.05));pos.s
 player.onloadedmetadata=()=>{const k=openId;if(!k)return;player.loop=loops.has(k);if(isFinite(player.duration))secs.set(k,player.duration);ready=k;const p=pos.get(k)||0;if(p>.05&&p<player.duration-.05)player.currentTime=p;showPos(k)};
 player.ontimeupdate=()=>{if(ready&&ready===openId&&!player.seeking&&!player.ended){pos.set(openId,player.currentTime);showPos(openId)}};
 /* 페이드: 시작 1초, 멈춤 1.5초. iPhone은 volume을 바꿀 수 없어 Web Audio로 조절한다 */
+const inSec=k=>/^s:?fx-(?!applause)/.test(k)?0:/^s:?fanfare/.test(k)?.2:1;
 let level=0,vol=1,leaving=false,rampT=null,gain=null;const fixedVol=(()=>{const a=new Audio();a.volume=.5;return a.volume!==.5})();
 const applyVol=()=>{if(gain)gain.gain.value=level*vol;else try{player.volume=clamp(level*vol,0,1)}catch(e){}};
 function ramp(to,sec,done){clearInterval(rampT);const a=level,t0=performance.now();rampT=setInterval(()=>{const x=Math.min(1,(performance.now()-t0)/1000/sec);level=a+(to-a)*x;applyVol();if(x===1){clearInterval(rampT);if(done)done()}},25)}
-player.onplaying=()=>{if(!leaving&&level<1)ramp(1,openId&&openId.startsWith('sfanfare')?.2:1)};
+player.onplaying=()=>{if(!leaving&&level<1)ramp(1,inSec(openId||'')||.01)};
 function fadeStop(){if(player.paused)return;if(leaving||level<.02)return player.pause();leaving=true;player.onplay();ramp(0,1.5,()=>player.pause())}
-async function begin(){leaving=false;clearInterval(rampT);if(player.paused)level=0;if(fixedVol){const c=await audio();if(!gain){gain=c.createGain();c.createMediaElementSource(player).connect(gain).connect(c.destination)}}applyVol();if(!player.paused){ramp(1,.4);return player.onplay()}return player.play()}
+async function begin(){leaving=false;clearInterval(rampT);if(player.paused)level=inSec(openId||'')?0:1;if(fixedVol){const c=await audio();if(!gain){gain=c.createGain();c.createMediaElementSource(player).connect(gain).connect(c.destination)}}applyVol();if(!player.paused){ramp(1,.4);return player.onplay()}return player.play()}
 let saved=null,storing=0,openId=null,srcUrl=null;
 const db=new Promise((ok,no)=>{const q=indexedDB.open('pc-sound',1);q.onupgradeneeded=()=>q.result.createObjectStore('rec',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});db.catch(()=>{});
 const tx=async(mode,f)=>{const d=await db;return new Promise((ok,no)=>{const t=d.transaction('rec',mode),q=f(t.objectStore('rec'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error||new Error('저장 공간 오류'))})};
@@ -396,31 +398,43 @@ addEventListener('message',e=>{if(!ytf||e.origin!==YT||e.source!==ytf.contentWin
  if(d.event==='onError'){if(rec&&rec.tab)stopRec();else if(ytIds.length&&ytAt<ytIds.length-1){say(`${ytAt+1}번째 영상은 여기서 재생할 수 없어 다음으로 넘어갑니다.`);return ytDo('nextVideo')}say('유튜브 밖에서 재생할 수 없거나, 비공개이거나, 없는 영상입니다. “유튜브에서 열기”로 보세요.',true)}});
 /* 효과음: sounds 폴더. */
 const FX=[['시상 전 큰북',[['drumroll-30','큰북 30초','낮은 큰북이 점차 빨라짐',30],['drumroll-45','큰북 45초','낮은 큰북이 점차 빨라짐',45],['drumroll-60','큰북 60초','낮은 큰북이 점차 빨라짐',60]]],
- ['수상 빵빠레',[['fanfare-1','정통 트럼펫','9초 · 셋잇단 신호와 화음 마무리',8.6],['fanfare-2','짧은 팡파르','5초 · 이름을 부른 직후',4.6],['fanfare-3','웅장한 시상식','13초 · 느린 금관과 팀파니',12.8],['fanfare-4','게임 클리어','5초 · 통통 튀는 전자음',4.6],['fanfare-5','반짝이는 축하','9초 · 하프와 종소리',8.6]]]];
+ ['수상 빵빠레',[['fanfare-1','정통 트럼펫','9초 · 셋잇단 신호와 화음 마무리',8.6],['fanfare-2','짧은 팡파르','5초 · 이름을 부른 직후',4.6],['fanfare-3','웅장한 시상식','13초 · 느린 금관과 팀파니',12.8],['fanfare-4','게임 클리어','5초 · 통통 튀는 전자음',4.6],['fanfare-5','반짝이는 축하','9초 · 하프와 종소리',8.6]]],
+ ['일반 효과음',[['fx-applause','박수','8초 · 여러 사람의 박수',7.5],['fx-correct','정답 딩동댕','3초',2.6],['fx-wrong','오답 땡','2초',2.2],['fx-bell','종소리','5초 · 시작이나 주목',5],['fx-crash','심벌','4초',4],['fx-whoosh','휙 넘김','1초 · 순서나 화면 전환',1.3]]]];
 $('fxsel').append(...FX.map(([g,a])=>{const o=el('optgroup',{label:g});o.append(...a.map(x=>el('option',{value:x[0],textContent:x[1]})));return o}));
 function showFx(){const[id,name,info,sec]=FX.flatMap(g=>g[1]).find(x=>x[0]===$('fxsel').value),u=`sounds/${id}.mp3?v=5`,key='s'+id,more=[dl(name+'.mp3',u)];
  if(openId&&openId[0]==='s'&&openId!==key)fadeStop();if(openId!==key)pos.delete(key);
  const li=row(key,name,info,()=>u,async()=>{try{const x=await fetch(u);if(!x.ok)throw 0;load(new File([await x.blob()],name+'.mp3'))}catch(e){say('효과음을 불러오지 못했습니다. 인터넷 연결을 확인하세요.',true)}},more,sec);li.querySelector('.nm').remove();$('fx').replaceChildren(li)}
 $('fxsel').onchange=showFx;showFx();
 /* 콘솔: 채널마다 따로 재생하므로 여러 소리를 겹쳐 틀 수 있다 */
-const conSave=()=>{try{localStorage.setItem('console',JSON.stringify({master:+$('master').value,ch:strips.map(c=>({v:c.want,vol:+c.fader.value,loop:c.a.loop}))}))}catch(e){}};
+const conSave=()=>{try{localStorage.setItem('console',JSON.stringify({master:+$('master').value,ch:strips.map(c=>({v:c.want,vol:+c.fader.value,loop:c.a.loop,fx:c.kind}))}))}catch(e){}};
 const conOpts=()=>[...FX.map(([g,a])=>[g,a.map(x=>['s:'+x[0],x[1]])]),['녹음 목록',mineAll.map(x=>['m:'+x.id,x.name])],['웹에 올린 녹음',pubAll.map(f=>['p:'+f.name,f.name.replace(/ \[yt [\w-]{11}\](?=\.\w+$)/,'').replace(/\.[^.]+$/,'')])]].filter(g=>g[1].length);
-function strip(i,o){const a=new Audio();a.preload='metadata';a.loop=!!o.loop;const c={a,want:o.v||'',has:null,url:null,lv:0,out:false,t:null,gain:null};
- c.sel=el('select');c.sel.setAttribute('aria-label',`채널 ${i+1} 소리`);c.go=el('button',{className:'go'});c.lp=el('button',{className:'lp'});c.time=el('output');c.fader=el('input',{type:'range',min:0,max:1,step:.01,value:o.vol===undefined?1:o.vol});c.fader.setAttribute('aria-label',`채널 ${i+1} 음량`);
- c.box=el('div',{className:'strip'},el('div',{className:'ch'},el('span',{textContent:'채널 '+(i+1)}),c.time),c.sel,c.go,el('label',{},'음량',c.fader),c.lp);
+/* 채널 효과: 소리 → 효과 → 음량. 고르기 전에는 원래 소리를 그대로 낸다 */
+const EFFECTS=[['','효과 없음'],['hall','울림'],['echo','에코'],['bass','저음 강조'],['bright','또렷하게'],['soft','부드럽게'],['radio','라디오']];
+let hallIR=null;function effect(k,kind){const input=k.createGain(),out=k.createGain(),filt=(type,f,g,q)=>{const x=k.createBiquadFilter();x.type=type;x.frequency.value=f;if(g!==undefined)x.gain.value=g;if(q)x.Q.value=q;return x},limit=()=>{const x=k.createDynamicsCompressor();x.threshold.value=-8;x.ratio.value=12;x.attack.value=.003;x.release.value=.15;return x},vol=v=>{const g=k.createGain();g.gain.value=v;return g};
+ if(kind==='hall'){if(!hallIR){const n=Math.round(2.4*k.sampleRate);hallIR=k.createBuffer(2,n,k.sampleRate);for(let c=0;c<2;c++){const d=hallIR.getChannelData(c);let lp=0;for(let i=Math.round(.015*k.sampleRate);i<n;i++){const t=i/n;lp+=(Math.random()*2-1-lp)*(.55-.4*t);d[i]=lp*Math.exp(-6.2*t)}}}const v=k.createConvolver();v.buffer=hallIR;input.connect(vol(.8)).connect(out);input.connect(v).connect(vol(.75)).connect(out)}
+ else if(kind==='echo'){const d=k.createDelay(1),fb=vol(.4);d.delayTime.value=.33;input.connect(vol(.85)).connect(out);input.connect(d);d.connect(filt('lowpass',3800)).connect(fb).connect(d);d.connect(vol(.5)).connect(out)}
+ else if(kind==='bass')input.connect(filt('lowshelf',150,8)).connect(vol(.8)).connect(limit()).connect(vol(.85)).connect(out);
+ else if(kind==='bright')input.connect(filt('lowshelf',180,-3)).connect(filt('peaking',3000,5,.8)).connect(vol(.85)).connect(limit()).connect(out);
+ else if(kind==='soft')input.connect(filt('highshelf',2500,-10)).connect(out);
+ else if(kind==='radio')input.connect(filt('highpass',400,undefined,.9)).connect(filt('lowpass',2800,undefined,.9)).connect(vol(1.5)).connect(limit()).connect(vol(.85)).connect(out);
+ else input.connect(out);return{input,out}}
+function strip(i,o){const a=new Audio();a.preload='metadata';a.loop=!!o.loop;const c={a,want:o.v||'',has:null,url:null,lv:0,out:false,t:null,gain:null,src:null,node:null,kind:o.fx||''};
+ c.wire=async()=>{if(!fixedVol&&!c.kind&&!c.gain)return;const k=await audio();if(!c.gain){a.volume=1;c.gain=k.createGain();c.gain.connect(k.destination);c.src=k.createMediaElementSource(a)}if(c.node&&c.node.kind===c.kind)return;const old=c.node,n=effect(k,c.kind);n.kind=c.kind;n.out.connect(c.gain);c.src.connect(n.input);if(old){c.src.disconnect(old.input);old.out.disconnect()}c.node=n;c.apply()};
+ c.sel=el('select');c.sel.setAttribute('aria-label',`채널 ${i+1} 소리`);c.fx=el('select',{className:'fx'});c.fx.setAttribute('aria-label',`채널 ${i+1} 효과`);c.fx.append(...EFFECTS.map(([v,t])=>el('option',{value:v,textContent:t})));c.fx.value=c.kind;c.fx.onchange=()=>{c.kind=c.fx.value;c.wire();conSave()};c.go=el('button',{className:'go'});c.lp=el('button',{className:'lp'});c.time=el('output');c.fader=el('input',{type:'range',min:0,max:1,step:.01,value:o.vol===undefined?1:o.vol});c.fader.setAttribute('aria-label',`채널 ${i+1} 음량`);
+ c.box=el('div',{className:'strip'},el('div',{className:'ch'},el('span',{textContent:'채널 '+(i+1)}),c.time),c.sel,c.fx,c.go,c.lp,el('label',{},'음량',c.fader));
  c.apply=()=>{const v=clamp(c.lv*c.fader.value*$('master').value,0,1);if(c.gain)c.gain.gain.value=v;else try{a.volume=v}catch(e){}};
  c.ramp=(to,sec,done)=>{clearInterval(c.t);const f=c.lv,t0=performance.now();c.t=setInterval(()=>{const x=Math.min(1,(performance.now()-t0)/1000/sec);c.lv=f+(to-f)*x;c.apply();if(x===1){clearInterval(c.t);if(done)done()}},25)};
- c.show=()=>{const on=!a.paused;c.box.classList.toggle('on',on);c.go.textContent=c.out?'줄이는 중…':on?'❚❚ 멈춤':'▶ 재생';c.go.setAttribute('aria-label',`채널 ${i+1} `+(on?'멈춤':'재생'));c.go.disabled=!c.want;const d=isFinite(a.duration)?a.duration:0;c.time.textContent=c.want&&d?mmss(a.currentTime)+' / '+mmss(d):''};
+ c.show=()=>{const on=!a.paused;c.box.classList.toggle('on',on);c.fx.classList.toggle('set',!!c.kind);c.go.textContent=c.out?'줄이는 중…':on?'❚❚ 멈춤':'▶ 재생';c.go.setAttribute('aria-label',`채널 ${i+1} `+(on?'멈춤':'재생'));c.go.disabled=!c.want;const d=isFinite(a.duration)?a.duration:0;c.time.textContent=c.want&&d?mmss(a.currentTime)+' / '+mmss(d):''};
  c.stop=now=>{if(a.paused)return;if(now||c.out||c.lv<.02)return a.pause();c.out=true;c.show();c.ramp(0,1.5,()=>a.pause())};
- c.play=async()=>{if(!c.want)return;if(!a.paused)return c.stop();c.out=false;c.lv=0;a.currentTime=0;if(fixedVol){const k=await audio();if(!c.gain){c.gain=k.createGain();k.createMediaElementSource(a).connect(c.gain).connect(k.destination)}}c.apply();a.play().catch(e=>{if(e.name==='NotAllowedError')say('재생을 한 번 더 누르세요.');else if(e.name!=='AbortError'&&!c.retry)say(`채널 ${i+1}의 소리를 재생하지 못했습니다.`,true)})};
+ c.play=async()=>{if(!c.want)return;if(!a.paused)return c.stop();c.out=false;c.lv=inSec(c.want)?0:1;a.currentTime=0;await c.wire();c.apply();a.play().catch(e=>{if(e.name==='NotAllowedError')say('재생을 한 번 더 누르세요.');else if(e.name!=='AbortError'&&!c.retry)say(`채널 ${i+1}의 소리를 재생하지 못했습니다.`,true)})};
  c.set=v=>{if(v===c.has)return;a.pause();c.want=c.has=v;c.retry=null;if(c.url)URL.revokeObjectURL(c.url);c.url=null;const id=v.slice(2);
   if(v[0]==='s')a.src=`sounds/${id}.mp3?v=5`;else if(v[0]==='m'){const x=mineAll.find(x=>x.id===+id);a.src=c.url=URL.createObjectURL(x.blob)}else if(v[0]==='p'){c.retry=pubAll.find(f=>f.name===id);a.src='recordings/'+encodeURIComponent(id)}else a.removeAttribute('src');c.show()};
  c.fill=()=>{const g=conOpts(),ok=g.some(x=>x[1].some(y=>y[0]===c.want));c.sel.replaceChildren(el('option',{value:'',textContent:'비어 있음'}),...g.map(([n,xs])=>{const o=el('optgroup',{label:n});o.append(...xs.map(([v,t])=>el('option',{value:v,textContent:t})));return o}));c.sel.value=ok?c.want:'';if(ok)c.set(c.want);else if(c.has){c.set('')}c.show()};
- a.onplaying=()=>{if(!c.out&&c.lv<1)c.ramp(1,c.want.startsWith('s:fanfare')?.2:1)};a.onplay=c.show;a.ontimeupdate=a.onloadedmetadata=c.show;a.onpause=a.onended=()=>{clearInterval(c.t);c.out=false;c.lv=0;c.show()};
+ a.onplaying=()=>{if(!c.out&&c.lv<1)c.ramp(1,inSec(c.want)||.01)};a.onplay=c.show;a.ontimeupdate=a.onloadedmetadata=c.show;a.onpause=a.onended=()=>{clearInterval(c.t);c.out=false;c.lv=0;c.show()};
  a.onerror=async()=>{const f=c.retry;c.retry=null;if(!f)return;const on=!a.paused;try{const b=await grab(f);if(c.want!=='p:'+f.name)return;a.src=c.url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));if(on)a.play().catch(()=>{})}catch(e){say(`채널 ${i+1}의 소리를 불러오지 못했습니다.`,true)}};
  c.sel.onchange=()=>{c.set(c.sel.value);conSave()};c.go.onclick=c.play;c.fader.oninput=c.apply;c.fader.onchange=conSave;c.lp.onclick=()=>{a.loop=!a.loop;loopText(c.lp,a.loop);conSave()};loopText(c.lp,a.loop);return c}
 const conOld=(()=>{try{return JSON.parse(localStorage.getItem('console'))||{}}catch(e){return{}}})();if(conOld.master!==undefined)$('master').value=conOld.master;
-const strips=['s:drumroll-30','s:fanfare-1','s:fanfare-3','s:fanfare-5'].map((v,i)=>strip(i,(conOld.ch||[])[i]||{v}));$('strips').append(...strips.map(c=>c.box));function conFill(){strips.forEach(c=>c.fill())}
+const strips=['s:drumroll-30','s:fanfare-1','s:fx-applause','s:fx-correct'].map((v,i)=>strip(i,(conOld.ch||[])[i]||{v}));$('strips').append(...strips.map(c=>c.box));function conFill(){strips.forEach(c=>c.fill())}
 $('master').oninput=()=>strips.forEach(c=>c.apply());$('master').onchange=conSave;
 const allOff=()=>{strips.forEach(c=>c.stop());fadeStop();stopPlay(true);ytDo('pauseVideo')};$('conoff').onclick=allOff;
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||(e.target.tagName==='INPUT'&&e.target.type!=='range')||e.target.tagName==='SELECT')return;const m=e.code.match(/^(?:Digit|Numpad)([0-4])$/);if(m){e.preventDefault();+m[1]?strips[m[1]-1].play():allOff()}});
