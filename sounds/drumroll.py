@@ -5,13 +5,14 @@
        python drumroll.py -t 30            전체 길이(초), 30~60
        python drumroll.py -o 북소리.mp3 --seed 7
 
-구성:  조용한 연타와 큰북 → 점점 크고 빠르게 → 짧은 정적 → 마지막 한 방(심벌) → 여운
+구성:  조용한 연타 → 점점 크게 → 잠시 잦아듦 → 끝으로 갈수록 가장 크게 → 짧은 정적 → 마지막 한 방(심벌) → 여운
 """
 import argparse
 import shutil
 import subprocess
 
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 from scipy.io import wavfile
 from scipy.signal import butter, fftconvolve, sosfilt
 
@@ -82,8 +83,12 @@ def make(total, seed):
     hit = total - TAIL
     roll_end = hit - GAP
     mix = np.zeros((int(total * SR), 2))
-    grow = lambda t: (t / roll_end) ** 1.6                          # 0 → 1
-    level = lambda t: 10 ** ((-13 + 13 * grow(t)) / 20) * min(1, t / 1.2 + .15)
+    # 세기 곡선(전체 진행 비율, dB): 커졌다가 줄고, 끝에서 가장 커진다
+    xs, ys = [0, .15, .45, .52, .66, .72, 1], [-15, -12.5, -4.5, -4.5, -11, -11, 0]
+    curve = PchipInterpolator(xs, ys)
+    db = lambda t: float(curve(min(1, t / roll_end)))
+    grow = lambda t: (db(t) + 15) / 15                              # 0 → 1, 속도와 밝기도 따라간다
+    level = lambda t: 10 ** (db(t) / 20) * min(1, t / 1.2 + .15)
 
     # 작은북 연타: 양손이 번갈아 치고, 간격과 세기가 조금씩 흔들린다
     bank = [[snare(rng, h) for _ in range(12)] for h in np.linspace(0, 1, 6)]
@@ -93,7 +98,7 @@ def make(total, seed):
         hand = k % 2
         s = bank[min(5, int(g * 5.99))][rng.integers(12)]
         add(mix, s, t, .6 * level(t) * rng.uniform(.78, 1.1) * (1 if hand else .9), -.18 if hand else .18)
-        t += (1 / (19 + 8 * g)) * rng.uniform(.9, 1.1)
+        t += (1 / (12.5 + 3 * g)) * rng.uniform(.9, 1.1)
         k += 1
 
     # 낮은 북 연타: 바닥을 울리는 두구두구
@@ -104,7 +109,7 @@ def make(total, seed):
         accent = 1.35 if k % 4 == 0 else .8
         add(mix, toms[(k % 4) * 3 + rng.integers(3)], t, .5 * level(t) * accent * rng.uniform(.88, 1.1),
             (-.45, -.15, .15, .45)[k % 4])
-        t += (1 / (8.5 + 4.5 * g)) * rng.uniform(.975, 1.025)
+        t += (1 / (5 + 1.8 * g)) * rng.uniform(.975, 1.025)
         k += 1
 
     # 큰북: 심장 박동처럼 시작해 간격이 점점 좁아진다
@@ -112,7 +117,7 @@ def make(total, seed):
     while t < roll_end - .1:
         g = grow(t)
         add(mix, drum(rng, 62, 1.1, .34, .7, .5), t, .55 * level(t) ** .8 * rng.uniform(.94, 1.05))
-        t += 1.5 - 1.12 * g
+        t += 1.6 - .8 * g
 
     # 정적: 연타를 짧게 끊는다
     a, b = int(roll_end * SR), int((roll_end + .05) * SR)
@@ -129,7 +134,7 @@ def make(total, seed):
     mix = sosfilt(butter(2, 32, "highpass", fs=SR, output="sos"), mix, axis=0)
     loud = np.sqrt((mix[int((roll_end - 3) * SR):int(roll_end * SR)] ** 2).mean())
     mix = np.tanh(mix / loud * .26)                                 # 연타 끝부분을 기준으로 부드럽게 압축
-    mix *= 10 ** (-3 / 20) / np.abs(mix).max()
+    mix *= 10 ** (-4 / 20) / np.abs(mix).max()
     fade = int(1.5 * SR)
     mix[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
     return mix, hit

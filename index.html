@@ -44,6 +44,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 4px}
 #conn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:12px 14px;margin:0 0 14px;max-width:680px}#conn ol{margin:6px 0 10px;padding-left:20px}#conn a{color:var(--wave)}#conn p{margin:8px 0 0}
 #tok{flex:1 1 240px;min-width:0}.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.head button{margin-left:auto}
 #yt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#url{flex:1 1 240px;min-width:0}#ytbox{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}#ytbox iframe{width:min(400px,100%);aspect-ratio:16/9;border:0;border-radius:8px;background:#000}#ytbox div{flex:1 1 240px}#ytbox p{margin:0 0 10px}#ytrec{background:var(--rec);color:#fff;font-weight:600}#ytrec:hover:not(:disabled){background:var(--rec);filter:brightness(1.1)}#ytbox a{color:var(--wave)}
+#fxhead h2{margin:0}#fxhead label{color:inherit}#fxsel{flex:0 1 340px;min-width:0;font-weight:600;padding:8px 10px}
 .sure{color:var(--rec);font-weight:600}.note{margin:0 0 12px}
 @media(max-width:640px){#name{width:190px}.push{margin-left:0}.list .act{margin-left:-10px;flex-basis:100%}}
 </style></head><body>
@@ -71,7 +72,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 4px}
  <button id="all" title="Ctrl+A">전체 선택</button><button id="zin" aria-label="확대">＋</button><button id="zout" aria-label="축소">－</button><button id="fit">전체 보기</button></span>
 </div>
 <div id="msg" role="status"></div>
-<section id="lib"><h2>발표 효과음</h2><ul class="list" id="fx"></ul><h2>녹음 목록</h2><ul class="list" id="mine"></ul><p class="note" id="none">녹음을 마치면 여기에 자동으로 저장됩니다. 직접 “웹에 올리기”를 누르기 전에는 이 브라우저에만 보관됩니다.</p>
+<section id="lib"><div class="row" id="fxhead"><h2><label for="fxsel">효과음</label></h2><select id="fxsel"></select></div><ul class="list" id="fx"></ul><h2>녹음 목록</h2><ul class="list" id="mine"></ul><p class="note" id="none">녹음을 마치면 여기에 자동으로 저장됩니다. 직접 “웹에 올리기”를 누르기 전에는 이 브라우저에만 보관됩니다.</p>
 <form id="conn" hidden><b>웹에 올리려면 GitHub 연결이 한 번 필요합니다</b>
 <ol><li><a id="mk" target="_blank" rel="noopener">GitHub에서 토큰 만들기</a>를 엽니다.</li><li><b>Only select repositories</b>에서 <b id="rn"></b> 저장소 하나만 고르고, <b>Contents</b>가 <b>Read and write</b>인지 확인한 뒤 만듭니다.</li><li>만든 토큰을 아래에 붙여 넣습니다.</li></ol>
 <div class="row"><input id="tok" type="password" autocomplete="off" spellcheck="false" aria-label="GitHub 토큰" placeholder="github_pat_…"><button class="out">연결</button><button type="button" id="connx">취소</button></div>
@@ -269,10 +270,16 @@ addEventListener('message',e=>{if(!ytf||e.origin!==YT||e.source!==ytf.contentWin
  if(i&&i.videoData&&i.videoData.title&&!ytName){ytName=i.videoData.title.replace(/[\\/:*?"<>|]/g,'_').slice(0,80);$('yttitle').firstChild.textContent=i.videoData.title}
  if(st===1&&rec&&rec.tab)rec.played=true;if(st===0&&rec&&rec.tab&&rec.played)stopRec();
  if(d.event==='onError'){if(rec&&rec.tab)stopRec();say('이 영상은 다른 사이트에서 재생할 수 없습니다. “유튜브에서 열기”로 연 뒤 아래 “녹음”을 누르고 전체 화면을 공유하세요.',true)}});
-/* 발표 효과음: sounds 폴더의 북소리. hit은 마지막 한 방이 나오는 시각(초) */
-$('fx').append(...[[30,25],[45,40],[60,55]].map(([sec,hit])=>{const u=`sounds/drumroll-${sec}.mp3`,key='s'+sec,bang=el('button',{textContent:'바로 한 방',title:'북 연타를 건너뛰고 마지막 한 방을 바로 칩니다'});
- const li=row(key,`발표 북소리 ${sec}초`,`연타 ${hit}초 뒤 마지막 한 방`,()=>u,async()=>{try{const x=await fetch(u);if(!x.ok)throw 0;load(new File([await x.blob()],`발표 북소리 ${sec}초.mp3`))}catch(e){say('효과음을 불러오지 못했습니다. 인터넷 연결을 확인하세요.',true)}},[bang,dl(`발표 북소리 ${sec}초.mp3`,u)]);
- bang.onclick=()=>{const go=()=>{if(openId===key)player.currentTime=hit-.03};if(openId===key&&player.readyState>0){go();player.play().catch(()=>{})}else{player.addEventListener('loadedmetadata',go,{once:true});if(openId!==key||player.paused)li.firstChild.click()}};return li}));
+/* 효과음: sounds 폴더. hit은 북소리의 마지막 한 방이 나오는 시각(초) */
+const FX=[['발표 북소리',[['drumroll-30','북소리 30초','25초 연타 뒤 마지막 한 방',25],['drumroll-45','북소리 45초','40초 연타 뒤 마지막 한 방',40],['drumroll-60','북소리 60초','55초 연타 뒤 마지막 한 방',55]]],
+ ['수상 빵빠레',[['fanfare-1','정통 트럼펫','9초 · 셋잇단 신호와 화음 마무리'],['fanfare-2','짧은 팡파르','5초 · 이름을 부른 직후'],['fanfare-3','웅장한 시상식','13초 · 느린 금관과 팀파니'],['fanfare-4','게임 클리어','5초 · 통통 튀는 전자음'],['fanfare-5','반짝이는 축하','9초 · 하프와 종소리']]]];
+$('fxsel').append(...FX.map(([g,a])=>{const o=el('optgroup',{label:g});o.append(...a.map(x=>el('option',{value:x[0],textContent:x[1]})));return o}));
+function showFx(){const[id,name,info,hit]=FX.flatMap(g=>g[1]).find(x=>x[0]===$('fxsel').value),u=`sounds/${id}.mp3?v=2`,key='s'+id,more=[dl(name+'.mp3',u)];
+ if(openId&&openId[0]==='s'&&openId!==key){player.pause();player.removeAttribute('src');player.remove();openId=null}
+ if(hit){const bang=el('button',{textContent:'바로 한 방',title:'북 연타를 건너뛰고 마지막 한 방을 바로 칩니다'});more.unshift(bang);
+  bang.onclick=()=>{const go=()=>{if(openId===key)player.currentTime=hit-.03};if(openId===key&&player.readyState>0){go();player.play().catch(()=>{})}else{player.addEventListener('loadedmetadata',go,{once:true});if(openId!==key||player.paused)li.firstChild.click()}}}
+ const li=row(key,name,info,()=>u,async()=>{try{const x=await fetch(u);if(!x.ok)throw 0;load(new File([await x.blob()],name+'.mp3'))}catch(e){say('효과음을 불러오지 못했습니다. 인터넷 연결을 확인하세요.',true)}},more);li.querySelector('.nm').remove();$('fx').replaceChildren(li)}
+$('fxsel').onchange=showFx;showFx();
 list();published();
 new ResizeObserver(()=>{if(fitted)fit();draw()}).observe($('stage'));matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{colors();draw()});ui();
 </script></body></html>
