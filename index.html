@@ -43,7 +43,7 @@ h2{font-size:15px;font-weight:600;margin:0 0 4px}
 .list a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:6px}.list a:hover{background:var(--hover)}
 #conn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:12px 14px;margin:0 0 14px;max-width:680px}#conn ol{margin:6px 0 10px;padding-left:20px}#conn a{color:var(--wave)}#conn p{margin:8px 0 0}
 #tok{flex:1 1 240px;min-width:0}.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.head button{margin-left:auto}
-#yt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#url{flex:1 1 240px;min-width:0}#ytbox{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}#ytbox iframe{width:min(400px,100%);aspect-ratio:16/9;border:0;border-radius:8px;background:#000}#ytbox div{flex:1 1 240px}#ytbox p{margin:0 0 10px}#ytrec{background:var(--rec);color:#fff;font-weight:600}#ytrec:hover:not(:disabled){background:var(--rec);filter:brightness(1.1)}#ytbox a{color:var(--wave)}
+#yt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#url{flex:1 1 240px;min-width:0}#ytbox{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}#ytbox iframe{width:min(400px,100%);aspect-ratio:16/9;border:0;border-radius:8px;background:#000}#ytbox>div{flex:1 1 240px}#ytbox>#ytpl{flex:1 0 100%}#ytpl ol{list-style:none;margin:6px 0 0;padding:0;max-height:330px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}#ytpl li button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;white-space:normal;border-radius:0;padding:6px 10px}#ytpl img{width:80px;height:45px;object-fit:cover;border-radius:4px;background:var(--line);flex:none}#ytpl li span:first-child{min-width:26px;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}#ytpl [aria-current]{background:var(--sel);font-weight:600}#ytbox p{margin:0 0 10px}#ytrec{background:var(--rec);color:#fff;font-weight:600}#ytrec:hover:not(:disabled){background:var(--rec);filter:brightness(1.1)}#ytbox a{color:var(--wave)}
 #fxhead h2{margin:0}#fxhead label{color:inherit}#fxsel{flex:0 1 340px;min-width:0;font-weight:600;padding:8px 10px}
 .sure{color:var(--rec);font-weight:600}.note{margin:0 0 12px}
 #mob{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 14px}#mob summary{cursor:pointer;font-weight:600;padding:9px 0}#mob ol{margin:0 0 8px;padding-left:20px}#mob p{margin:0 0 6px}
@@ -65,8 +65,9 @@ label{white-space:nowrap}#mem+*,#conn label{white-space:normal}.top .note{flex:1
 <p>휴대폰 브라우저는 다른 앱의 소리를 직접 녹음하지 못합니다. 휴대폰의 화면 녹화로 담은 뒤 여기서 여세요. 소리만 꺼내 MP3로 만듭니다.</p>
 <ol><li><b>iPhone:</b> 제어 센터에서 화면 기록을 누릅니다.<br><b>Android:</b> 빠른 설정에서 화면 녹화를 누르고 소리를 <b>미디어 소리</b>로 고릅니다. 이름은 기기마다 조금 다릅니다.</li><li>소리를 재생하고, 끝나면 화면 녹화를 멈춥니다.</li><li>위의 <b>녹음·영상 파일 열기</b>에서 그 영상을 고릅니다. 10분까지 열 수 있습니다.</li></ol>
 <p class="note">소리 녹음을 막아 둔 앱은 무음으로 담길 수 있습니다.</p></details>
-<form id="yt"><label for="url">유튜브 링크</label><input id="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"><button class="out">▶ 재생</button></form>
-<div id="ytbox" hidden><span id="ytf" style="display:contents"></span><div><p id="yttitle"><b>유튜브 영상</b></p><p class="note" id="yttap" hidden>바로 재생되지 않으면 영상을 한 번 누르세요.</p><p class="note pc">소리를 녹음하려면 아래 버튼을 누르세요. 영상을 처음부터 다시 틀면서 이 탭의 소리만 녹음합니다. 공유 창에서 <b>이 탭</b>의 공유를 허용하고 <b>탭 오디오 공유</b>를 켜 두세요. 영상이 끝나거나 10분이 되면 멈춥니다.</p><span class="row"><button type="button" id="ytrec" class="pc">● 영상 소리 녹음</button><button type="button" id="ytx">닫기</button><a id="yto" target="_blank" rel="noopener">유튜브에서 열기</a></span></div></div>
+<form id="yt"><label for="url">유튜브 링크</label><input id="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="영상 또는 재생목록 주소"><button class="out">▶ 재생</button></form>
+<div id="ytbox" hidden><span id="ytf" style="display:contents"></span><div><p id="yttitle"><b>유튜브 영상</b></p><p class="note" id="yttap" hidden>바로 재생되지 않으면 영상을 한 번 누르세요.</p><p class="note pc">소리를 녹음하려면 아래 버튼을 누르세요. 지금 영상을 처음부터 다시 틀면서 이 탭의 소리만 녹음합니다. 공유 창에서 <b>이 탭</b>의 공유를 허용하고 <b>탭 오디오 공유</b>를 켜 두세요. 영상이 끝나거나 10분이 되면 멈춥니다.</p><span class="row"><button type="button" id="ytrec" class="pc">● 영상 소리 녹음</button><button type="button" id="ytx">닫기</button><a id="yto" target="_blank" rel="noopener">유튜브에서 열기</a></span></div>
+<div id="ytpl" hidden><div class="head"><b id="ytpn"></b><span class="row push"><button type="button" class="out" id="ytprev">이전</button><button type="button" class="out" id="ytnext">다음</button></span></div><ol id="ytpi" aria-label="재생목록의 영상"></ol></div></div>
 <div class="row ed" id="edit" role="toolbar" aria-label="편집">
  <button id="undo" title="Ctrl+Z">실행 취소</button><button id="redo" title="Ctrl+Y">다시 실행</button><i></i>
  <button id="cut" title="Delete">선택 삭제</button><button id="trim">선택만 남기기</button><button id="mute">무음 처리</button><i></i>
@@ -114,6 +115,7 @@ if(PHONE){document.documentElement.classList.add('phone','none');$('open').textC
 const LIMIT=600*SR,FILE_MAX=24.5e6,WEB_MAX=900e6;
 $('hint').textContent=APP?'마이크는 사용하지 않습니다.':'공유 창에서 전체 화면을 고르고 “시스템 오디오 공유”를 켜세요. 마이크와 화면은 저장하지 않습니다.';
 /* 소리는 바뀌지 않는 버퍼에 두고, 편집은 조각 목록(clips)만 바꾼다 → 실행 취소가 가볍다 */
+let ytNow=null,ytTitle='',ytIds=[],ytAt=-1;
 let clips=[],undo=[],redo=[],sel=[0,0],cur=0,view={s:0,spp:0},dirty=false,rec=null,playing=null,busy=false,fitted=true;
 const len=(c=clips)=>c.reduce((n,x)=>n+x.e-x.s,0),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 function newBuf(n){return{L:new Int16Array(n),R:new Int16Array(n),lo:new Int16Array(Math.ceil(n/PB)),hi:new Int16Array(Math.ceil(n/PB))}}
@@ -147,7 +149,7 @@ const fmt=n=>{const ms=Math.round(n/SR*1000),h=Math.floor(ms/3600000),m=Math.flo
 const parse=t=>{const p=t.trim().split(':').map(Number);return p.length&&p.every(x=>isFinite(x)&&x>=0)?Math.round(p.reduce((a,x)=>a*60+x,0)*SR):null};
 function say(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':''}
 function ui(){const n=len();if(PHONE&&document.documentElement.classList.toggle('none',!n)===false&&view.spp&&fitted)fit();const r=!!rec,no=r||busy||!n;for(const k of['norm','up','down','gaps','all','play','save','keep','fit','zin','zout'])$(k).disabled=no;for(const k of['cut','trim','mute','fin','fout','saveSel'])$(k).disabled=no||!hasSel();
- $('undo').disabled=r||busy||!undo.length;$('redo').disabled=r||busy||!redo.length;$('open').disabled=r||busy;$('a').disabled=$('b').disabled=no;$('rec').disabled=busy;$('fresh').hidden=r||!n;$('fresh').disabled=busy;$('ytrec').disabled=$('ytx').disabled=r||busy;$('yts').querySelectorAll('li>button').forEach(b=>b.disabled=r||busy);
+ $('undo').disabled=r||busy||!undo.length;$('redo').disabled=r||busy||!redo.length;$('open').disabled=r||busy;$('a').disabled=$('b').disabled=no;$('rec').disabled=busy;$('fresh').hidden=r||!n;$('fresh').disabled=busy;$('ytrec').disabled=$('ytx').disabled=r||busy;$('yts').querySelectorAll('li>button').forEach(b=>b.disabled=r||busy);$('ytpi').querySelectorAll('button').forEach(b=>b.disabled=r||busy);$('ytprev').disabled=r||busy||ytAt<=0;$('ytnext').disabled=r||busy||ytAt>=ytIds.length-1;
  $('rec').textContent=r?'■ 정지':n?'● 이어서 녹음':'● 녹음';$('pause').hidden=!r;$('play').hidden=r;$('pause').textContent=rec&&rec.paused?'계속 녹음':'일시정지';$('play').textContent=playing?'❚❚ 멈춤':'▶ 재생';$('empty').hidden=n>0||r;
  if(document.activeElement!==$('a'))$('a').value=fmt(sel[0]);if(document.activeElement!==$('b'))$('b').value=fmt(sel[1]);clock()}
 const clock=()=>$('clock').textContent=rec?fmt(len()).slice(0,-4)+' / 10:00':fmt(playing?playPos():cur);
@@ -199,7 +201,7 @@ async function startRec(tab){if(len()>=LIMIT)return say('녹음은 한 번에 10
   undo.push(snap());redo=[];sel=[0,0];const same=saved&&saved.clips===clips&&len()?saved.id:null;clips=[...clips];rec={stream,same,tab,src,node,before:len(),paused:false,peak:0,heard:false,buf:null,end:null};
   node.port.onmessage=({data})=>{if(data==='end')return rec&&rec.end&&rec.end();if(!rec||(rec.paused&&!rec.flush))return;push(data)};
   tr.onended=()=>rec&&stopRec()}catch(e){return quit('녹음을 시작하지 못했습니다: '+e.message)}
- busy=false;fitted=true;say('PC 소리를 녹음하고 있습니다. 10분이 되면 자동으로 멈춥니다.');ui();loop();if(tab){ytDo('seekTo',ytNow?ytNow.at:0,true);ytDo('playVideo')}}
+ busy=false;fitted=true;say('PC 소리를 녹음하고 있습니다. 10분이 되면 자동으로 멈춥니다.');ui();loop();if(tab){ytDo('seekTo',ytNow&&!ytNow.list?ytNow.at:0,true);ytDo('playVideo')}}
 function push({d,n}){n=Math.min(n,LIMIT-len());if(n<=0)return;let o=0;while(o<n){let k=rec.buf;if(!k||k.e===BUF){k=rec.buf={b:newBuf(BUF),s:0,e:0};clips.push(k)}const m=Math.min(n-o,BUF-k.e);k.b.L.set(d[0].subarray(o,o+m),k.e);k.b.R.set(d[1].subarray(o,o+m),k.e);const s=k.e;k.e+=m;peaks(k.b,s-s%PB,k.e);o+=m}
  for(let i=0;i<n;i+=4)rec.peak=Math.max(rec.peak,Math.abs(d[0][i]),Math.abs(d[1][i]));if(rec.peak>30)rec.heard=true;if(len()>=LIMIT&&!rec.end){rec.full=true;stopRec()}}
 function loop(){if(!rec)return;const db=rec.peak?20*Math.log10(rec.peak/32768):-60;$('meter').firstChild.style.transform=`scaleX(${rec.paused?0:clamp(1+db/60,0,1)})`;rec.peak*=.85;fit();clock();draw();setTimeout(()=>requestAnimationFrame(loop),50)}
@@ -271,45 +273,56 @@ $('conn').onsubmit=async e=>{e.preventDefault();const t=$('tok').value.trim();if
 if(REPO){const[o,n]=REPO.split('/');$('rn').textContent=n;$('mk').href='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:'pc-sound-'+n,description:'PC 소리 녹음기 웹 업로드',target_name:o,expires_in:90,contents:'write'})}
 /* 유튜브: 공식 퍼가기 플레이어를 띄우고 이 탭의 소리만 녹음한다 (유튜브 스크립트는 이 페이지에 넣지 않는다) */
 const YT='https://www.youtube-nocookie.com';let ytf=null,ytName='';
-function ytId(t){let u;try{u=new URL(/^https?:/i.test(t)?t:'https://'+t)}catch(e){return null}const h=u.hostname.replace(/^(www|m|music)\./,''),p=u.pathname.split('/');let id=h==='youtu.be'?p[1]:/^youtube(-nocookie)?\.com$/.test(h)?(p[1]==='watch'?u.searchParams.get('v'):/^(shorts|live|embed)$/.test(p[1])?p[2]:null):null;if(!/^[\w-]{11}$/.test(id||''))return null;
- const m=(u.searchParams.get('t')||u.searchParams.get('start')||'').match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);return{id,at:m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0}}
+function ytId(t){let u;try{u=new URL(/^https?:/i.test(t)?t:'https://'+t)}catch(e){return null}const h=u.hostname.replace(/^(www|m|music)\./,''),p=u.pathname.split('/'),yt=/^youtube(-nocookie)?\.com$/.test(h);if(h!=='youtu.be'&&!yt)return null;
+ let id=h==='youtu.be'?p[1]:p[1]==='watch'?u.searchParams.get('v'):/^(shorts|live|embed)$/.test(p[1])?p[2]:'',list=u.searchParams.get('list')||'';if(!/^[\w-]{11}$/.test(id||'')||id==='videoseries')id='';
+ if(!/^[\w-]{10,80}$/.test(list))list='';/* 나중에 볼 동영상(WL)과 좋아요(LL)는 본인만 볼 수 있어 여기 걸러진다 */if(!id&&!list)return null;
+ const m=(u.searchParams.get('t')||u.searchParams.get('start')||'').match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/),v={id,at:m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0};if(list)v.list=list;return v}
+const ytKey=v=>v.list||v.id;
 const ytSend=o=>ytf&&ytf.contentWindow&&ytf.contentWindow.postMessage(JSON.stringify({id:1,channel:'widget',...o}),YT),ytDo=(func,...args)=>ytSend({event:'command',func,args});
-const ytUrl=v=>`https://www.youtube.com/watch?v=${v.id}`+(v.at?`&t=${v.at}s`:''),ytClean=t=>t.replace(/[\\/:*?"<>|#%\[\]]/g,'_').trim().slice(0,60);
-/* 유튜브 목록: 이 브라우저(localStorage)와 저장소의 youtube 폴더. 파일 이름 "제목 [영상ID t초].txt"만으로 목록을 만든다 */
+const ytUrl=v=>v.id?`https://www.youtube.com/watch?v=${v.id}`+(v.list?'&list='+v.list:'')+(v.at?`&t=${v.at}s`:''):'https://www.youtube.com/playlist?list='+v.list,ytClean=t=>t.replace(/[\\/:*?"<>|#%\[\]]/g,'_').trim().slice(0,60);
+/* 유튜브 목록: 이 브라우저(localStorage)와 저장소의 youtube 폴더. 파일 이름 "제목 [영상ID t초].txt", "제목 [list 재생목록ID 영상ID].txt"만으로 목록을 만든다 */
 let ytLocal=null,ytWeb=[],ytBusy=null;
-const ytMine=()=>{if(!ytLocal){try{ytLocal=JSON.parse(localStorage.getItem('yt')||'[]').filter(x=>x&&/^[\w-]{11}$/.test(x.id))}catch(e){ytLocal=[]}}return ytLocal},ytKeep=a=>{ytLocal=a.slice(0,200);try{localStorage.setItem('yt',JSON.stringify(ytLocal))}catch(e){}ytList()};
-async function ytFetch(){if(!REPO)return;try{ytWeb=(await gh('/contents/youtube')).map(f=>{const m=f.name.match(/^(.*?) ?\[([\w-]{11})(?: t(\d+))?\]\.txt$/);return m&&{id:m[2],at:+m[3]||0,name:m[1],file:f.name,sha:f.sha}}).filter(Boolean)}catch(e){if(e.status===404)ytWeb=[]}ytList()}
-function ytList(){const mine=ytMine(),all=[...mine.map(x=>({...x,mine:true,web:ytWeb.find(w=>w.id===x.id)})),...ytWeb.filter(w=>!mine.some(x=>x.id===w.id)).map(w=>({...w,web:w}))];$('ytlist').hidden=!all.length;
- $('yts').replaceChildren(...all.map(v=>{const name=v.name||(v.web&&v.web.name)||'유튜브 영상 '+v.id,on=ytNow&&ytNow.id===v.id,play=el('button',{textContent:on?'■ 닫기':'▶ 재생',disabled:!!rec,onclick:()=>{if(rec||busy)return;on?ytClose():ytOpen({id:v.id,at:v.at},name)}});play.setAttribute('aria-label',name+(on?' 닫기':' 재생'));const act=el('span',{className:'act'});
-  if(REPO&&!v.web)act.append(el('button',{textContent:ytBusy===v.id?'올리는 중':'웹에 올리기',disabled:!!ytBusy,onclick:()=>ytUp(v,name)}));
+const ytMine=()=>{if(!ytLocal){try{ytLocal=JSON.parse(localStorage.getItem('yt')||'[]').filter(x=>x&&(/^[\w-]{11}$/.test(x.id)||/^[\w-]{10,80}$/.test(x.list||'')))}catch(e){ytLocal=[]}}return ytLocal},ytKeep=a=>{ytLocal=a.slice(0,200);try{localStorage.setItem('yt',JSON.stringify(ytLocal))}catch(e){}ytList()};
+async function ytFetch(){if(!REPO)return;try{ytWeb=(await gh('/contents/youtube')).map(f=>{const m=f.name.match(/^(.*?) ?\[(?:([\w-]{11})(?: t(\d+))?|list ([\w-]{10,80})(?: ([\w-]{11}))?)\]\.txt$/);return m&&{id:m[2]||m[5]||'',at:+m[3]||0,...(m[4]?{list:m[4]}:{}),name:m[1],file:f.name,sha:f.sha}}).filter(Boolean)}catch(e){if(e.status===404)ytWeb=[]}ytList()}
+function ytList(){const mine=ytMine(),all=[...mine.map(x=>({...x,mine:true,web:ytWeb.find(w=>ytKey(w)===ytKey(x))})),...ytWeb.filter(w=>!mine.some(x=>ytKey(x)===ytKey(w))).map(w=>({...w,web:w}))];$('ytlist').hidden=!all.length;
+ $('yts').replaceChildren(...all.map(v=>{const name=v.name||(v.web&&v.web.name)||(v.list?'유튜브 재생목록':'유튜브 영상 '+v.id),on=ytNow&&ytKey(ytNow)===ytKey(v),play=el('button',{textContent:on?'■ 닫기':'▶ 재생',disabled:!!rec,onclick:()=>{if(rec||busy)return;on?ytClose():ytOpen(v.list?{id:v.id,at:v.at,list:v.list}:{id:v.id,at:v.at},v.name||(v.web&&v.web.name)||'')}});play.setAttribute('aria-label',name+(on?' 닫기':' 재생'));const act=el('span',{className:'act'});
+  if(REPO&&!v.web)act.append(el('button',{textContent:ytBusy===ytKey(v)?'올리는 중':'웹에 올리기',disabled:!!ytBusy,onclick:()=>ytUp(v,name)}));
   act.append(el('a',{textContent:'유튜브에서 열기',href:ytUrl(v),target:'_blank',rel:'noopener'}));
   if(v.web&&token())act.append(sure('웹에서 삭제',async()=>{try{await gh('/contents/youtube/'+encodeURIComponent(v.web.file),{method:'DELETE',body:JSON.stringify({message:'유튜브 링크 삭제: '+name,sha:v.web.sha})});say('웹에서 삭제했습니다: '+name)}catch(e){say('삭제하지 못했습니다. '+why(e),true)}await ytFetch()}));
-  if(v.mine)act.append(el('button',{textContent:v.web?'이 브라우저에서 빼기':'삭제',onclick:()=>ytKeep(ytMine().filter(x=>x.id!==v.id))}));
-  return el('li',{},play,el('span',{className:'nm',textContent:name}),el('small',{textContent:v.web?'다른 기기에서도 보임':'이 브라우저에만 있음'}),act)}))}
+  if(v.mine)act.append(el('button',{textContent:v.web?'이 브라우저에서 빼기':'삭제',onclick:()=>ytKeep(ytMine().filter(x=>ytKey(x)!==ytKey(v)))}));
+  return el('li',{},play,el('span',{className:'nm',textContent:name}),el('small',{textContent:(v.list?'재생목록 · ':'')+(v.web?'다른 기기에서도 보임':'이 브라우저에만 있음')}),act)}))}
 function sure(label,f){const b=el('button',{textContent:label});b.onclick=()=>{if(b.className){b.disabled=true;return f()}b.className='sure';b.textContent='정말 삭제';setTimeout(()=>{if(!b.disabled){b.className='';b.textContent=label}},3000)};return b}
-async function ytUp(v,name){if(ytBusy)return;if(!token())return connect(()=>ytUp(v,name));ytBusy=v.id;ytList();try{await ytFetch();if(!ytWeb.some(w=>w.id===v.id)){const file=`${ytClean(name)} [${v.id}${v.at?' t'+v.at:''}].txt`;await gh('/contents/youtube/'+encodeURIComponent(file),{method:'PUT',body:JSON.stringify({message:'유튜브 링크 추가: '+name,content:btoa(ytUrl(v)+'\n')})})}say('웹에 올렸습니다. 다른 기기에서 '+location.host+location.pathname+' 주소를 열면 목록에 보입니다.')}catch(e){say('웹에 올리지 못했습니다. '+why(e),true)}ytBusy=null;await ytFetch()}
-$('yt').onsubmit=e=>{e.preventDefault();const v=ytId($('url').value.trim());if(!v)return say('유튜브 영상 링크가 아닙니다. 영상 주소를 그대로 붙여 넣으세요.',true);if(rec||busy)return say('녹음을 멈춘 뒤 재생하세요.',true);
- const a=ytMine(),old=a.find(x=>x.id===v.id);ytKeep([{id:v.id,at:v.at,name:old?old.name:''},...a.filter(x=>x.id!==v.id)]);$('url').value='';ytOpen(v,old&&old.name)};
-let ytNow=null;
-function ytOpen(v,title){stopPlay(true);player.pause();ytNow=v;ytName=title?ytClean(title):'';$('yttitle').firstChild.textContent=title||'유튜브 영상';$('yto').href=ytUrl(v);
- const f=el('iframe',{title:'유튜브 영상',allow:'autoplay; encrypted-media; fullscreen',referrerPolicy:'strict-origin-when-cross-origin',src:`${YT}/embed/${v.id}?`+new URLSearchParams({enablejsapi:1,playsinline:1,rel:0,autoplay:1,start:v.at,...(location.protocol==='file:'?{}:{origin:location.origin})})});
- f.onload=()=>{let n=0;const t=setInterval(()=>{if(ytf!==f||f.ready||n++>40)return clearInterval(t);ytSend({event:'listening'})},250)};ytf=f;$('ytf').replaceChildren(f);$('ytbox').hidden=false;say('');ytList();$('ytbox').scrollIntoView({block:'nearest',behavior:'smooth'})}
+async function ytUp(v,name){if(ytBusy)return;if(!token())return connect(()=>ytUp(v,name));ytBusy=ytKey(v);ytList();try{await ytFetch();if(!ytWeb.some(w=>ytKey(w)===ytKey(v))){const file=`${ytClean(name)} [${v.list?'list '+v.list+(v.id?' '+v.id:''):v.id+(v.at?' t'+v.at:'')}].txt`;await gh('/contents/youtube/'+encodeURIComponent(file),{method:'PUT',body:JSON.stringify({message:'유튜브 링크 추가: '+name,content:btoa(ytUrl(v)+'\n')})})}say('웹에 올렸습니다. 다른 기기에서 '+location.host+location.pathname+' 주소를 열면 목록에 보입니다.')}catch(e){say('웹에 올리지 못했습니다. '+why(e),true)}ytBusy=null;await ytFetch()}
+$('yt').onsubmit=e=>{e.preventDefault();const v=ytId($('url').value.trim());if(!v)return say('유튜브 영상이나 공개 재생목록의 링크가 아닙니다. 주소를 그대로 붙여 넣으세요.',true);if(rec||busy)return say('녹음을 멈춘 뒤 재생하세요.',true);
+ const a=ytMine(),old=a.find(x=>ytKey(x)===ytKey(v));ytKeep([{...v,name:old?old.name:''},...a.filter(x=>ytKey(x)!==ytKey(v))]);$('url').value='';ytOpen(v,old&&old.name)};
+const ytT=new Map();
+/* 재생목록: 영상 순서는 플레이어가 알려 주고, 제목은 유튜브 oEmbed에서 받는다. 못 받으면 재생될 때 채운다 */
+function ytPlaylist(ids,at){if(ids&&ids.join()!==ytIds.join()){ytIds=ids.filter(x=>/^[\w-]{11}$/.test(x));$('ytpi').replaceChildren(...ytIds.map((id,i)=>el('li',{},el('button',{type:'button',disabled:!!rec,onclick:()=>{if(!rec&&!busy)ytDo('playVideoAt',i)}},el('span',{textContent:i+1}),el('img',{src:`https://i.ytimg.com/vi/${id}/mqdefault.jpg`,alt:'',loading:'lazy'}),el('span',{className:'pt',textContent:ytT.get(id)||'영상 '+(i+1)})))));ytTitles(ytIds)}
+ if(at!==undefined&&at>=0)ytAt=at;$('ytpl').hidden=!ytIds.length;$('ytpn').textContent=`재생목록 ${ytIds.length}개`+(ytAt>=0?` · 지금 ${ytAt+1}번째`:'');$('ytprev').disabled=!!rec||ytAt<=0;$('ytnext').disabled=!!rec||ytAt>=ytIds.length-1;
+ [...$('ytpi').children].forEach((l,i)=>{const b=l.firstChild,on=i===ytAt;if(on&&!b.hasAttribute('aria-current')){b.setAttribute('aria-current','true');const o=$('ytpi');o.scrollTop=l.offsetTop-o.offsetTop-60}else if(!on)b.removeAttribute('aria-current')})}
+const ytSetT=(id,t)=>{ytT.set(id,t);ytIds.forEach((x,i)=>{if(x===id&&$('ytpi').children[i])$('ytpi').children[i].querySelector('.pt').textContent=t})};
+const ytEmbed=async url=>{const x=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(url),{credentials:'omit'});return x.ok?(await x.json()).title:''};
+async function ytTitles(ids){const q=ids.filter(id=>!ytT.has(id));let stop=false;await Promise.all([1,2,3,4].map(async()=>{while(q.length&&!stop&&ids===ytIds){const id=q.shift();try{const t=await ytEmbed('https://www.youtube.com/watch?v='+id);if(t)ytSetT(id,t)}catch(e){stop=true}}}))}
+$('ytprev').onclick=()=>ytDo('previousVideo');$('ytnext').onclick=()=>ytDo('nextVideo');
+const ytRename=(v,t)=>ytKeep(ytMine().map(x=>ytKey(x)===ytKey(v)?{...x,name:t.slice(0,100)}:x));
+function ytOpen(v,title){stopPlay(true);player.pause();ytNow=v;ytName='';ytTitle='';ytIds=[];ytAt=-1;$('ytpl').hidden=true;$('ytpi').replaceChildren();$('yttitle').firstChild.textContent=title||'유튜브 영상';$('yto').href=ytUrl(v);
+ const f=el('iframe',{title:'유튜브 영상',allow:'autoplay; encrypted-media; fullscreen',referrerPolicy:'strict-origin-when-cross-origin',src:`${YT}/embed/${v.id||'videoseries'}?`+new URLSearchParams({...(v.list?{list:v.list}:{}),enablejsapi:1,playsinline:1,rel:0,autoplay:1,start:v.at,...(location.protocol==='file:'?{}:{origin:location.origin})})});
+ f.onload=()=>{let n=0;const t=setInterval(()=>{if(ytf!==f||f.ready||n++>40)return clearInterval(t);ytSend({event:'listening'})},250)};ytf=f;$('ytf').replaceChildren(f);if(v.list&&!title)ytEmbed('https://www.youtube.com/playlist?list='+v.list).then(t=>t&&ytRename(v,t)).catch(()=>{});$('ytbox').hidden=false;say('');ytList();$('ytbox').scrollIntoView({block:'nearest',behavior:'smooth'})}
 $('ytx').onclick=ytClose;function ytClose(){ytf=null;ytNow=null;$('ytf').replaceChildren();$('ytbox').hidden=true;ytList()}
-$('ytrec').onclick=()=>{ytDo('pauseVideo');if(len()&&!dirty){clips=[];undo=[];redo=[];sel=[0,0];cur=0}if(ytName)$('name').value=ytName;startRec(true)};
+$('ytrec').onclick=()=>{if(rec||busy)return;ytDo('pauseVideo');if(len()&&!dirty){clips=[];undo=[];redo=[];sel=[0,0];cur=0}if(ytName)$('name').value=ytName;startRec(true)};
 addEventListener('message',e=>{if(!ytf||e.origin!==YT||e.source!==ytf.contentWindow)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}if(!d||!d.event)return;
  if(!ytf.ready){ytf.ready=true;for(const n of['onStateChange','onError'])ytSend({event:'command',func:'addEventListener',args:[n]})}
  const i=d.info,st=d.event==='onStateChange'?i:i&&typeof i==='object'?i.playerState:undefined;
- if(i&&i.videoData&&i.videoData.title&&!ytName){const t=i.videoData.title;ytName=ytClean(t);$('yttitle').firstChild.textContent=t;ytKeep(ytMine().map(x=>x.id===ytNow.id?{...x,name:t.slice(0,100)}:x))}
+ if(i&&typeof i==='object'&&(Array.isArray(i.playlist)||(i.playlistIndex!==undefined&&ytIds.length)))ytPlaylist(Array.isArray(i.playlist)?i.playlist:null,i.playlistIndex);
+ const t=i&&i.videoData&&i.videoData.title;if(t&&t!==ytTitle){ytTitle=t;ytName=ytClean(t);$('yttitle').firstChild.textContent=t;const c=i.videoData.video_id;if(c)ytSetT(c,t);const m=ytMine().find(x=>ytKey(x)===ytKey(ytNow));if(m&&!ytNow.list&&m.name!==t)ytRename(ytNow,t);else if(m&&ytNow.list&&!m.name)ytRename(ytNow,'재생목록: '+t)}
  if(st===1&&rec&&rec.tab)rec.played=true;if(st===0&&rec&&rec.tab&&rec.played)stopRec();
- if(d.event==='onError'){if(rec&&rec.tab)stopRec();say('이 영상은 유튜브 밖에서 재생할 수 없거나 없는 영상입니다. “유튜브에서 열기”로 보세요.',true)}});
-/* 효과음: sounds 폴더. hit은 북소리의 마지막 한 방이 나오는 시각(초) */
-const FX=[['발표 북소리',[['drumroll-30','북소리 30초','천천히 커지다가 25초에 마지막 한 방',25],['drumroll-45','북소리 45초','천천히 커지다가 40초에 마지막 한 방',40],['drumroll-60','북소리 60초','천천히 커지다가 55초에 마지막 한 방',55]]],
+ if(d.event==='onError'){if(rec&&rec.tab)stopRec();else if(ytIds.length&&ytAt<ytIds.length-1){say(`${ytAt+1}번째 영상은 여기서 재생할 수 없어 다음으로 넘어갑니다.`);return ytDo('nextVideo')}say('유튜브 밖에서 재생할 수 없거나, 비공개이거나, 없는 영상입니다. “유튜브에서 열기”로 보세요.',true)}});
+/* 효과음: sounds 폴더. */
+const FX=[['시상 전 작은북',[['drumroll-30','작은북 30초','잔잔하게 시작해 점점 고조'],['drumroll-45','작은북 45초','잔잔하게 시작해 점점 고조'],['drumroll-60','작은북 60초','잔잔하게 시작해 점점 고조']]],
  ['수상 빵빠레',[['fanfare-1','정통 트럼펫','9초 · 셋잇단 신호와 화음 마무리'],['fanfare-2','짧은 팡파르','5초 · 이름을 부른 직후'],['fanfare-3','웅장한 시상식','13초 · 느린 금관과 팀파니'],['fanfare-4','게임 클리어','5초 · 통통 튀는 전자음'],['fanfare-5','반짝이는 축하','9초 · 하프와 종소리']]]];
 $('fxsel').append(...FX.map(([g,a])=>{const o=el('optgroup',{label:g});o.append(...a.map(x=>el('option',{value:x[0],textContent:x[1]})));return o}));
-function showFx(){const[id,name,info,hit]=FX.flatMap(g=>g[1]).find(x=>x[0]===$('fxsel').value),u=`sounds/${id}.mp3?v=3`,key='s'+id,more=[dl(name+'.mp3',u)];
+function showFx(){const[id,name,info]=FX.flatMap(g=>g[1]).find(x=>x[0]===$('fxsel').value),u=`sounds/${id}.mp3?v=4`,key='s'+id,more=[dl(name+'.mp3',u)];
  if(openId&&openId[0]==='s'&&openId!==key){player.pause();player.removeAttribute('src');player.remove();openId=null}
- if(hit){const bang=el('button',{textContent:'바로 한 방',title:'앞부분을 건너뛰고 마지막 한 방을 바로 칩니다'});more.unshift(bang);
-  bang.onclick=()=>{const go=()=>{if(openId===key)player.currentTime=hit-.03};if(openId===key&&player.readyState>0){go();player.play().catch(()=>{})}else{player.addEventListener('loadedmetadata',go,{once:true});if(openId!==key||player.paused)li.firstChild.click()}}}
  const li=row(key,name,info,()=>u,async()=>{try{const x=await fetch(u);if(!x.ok)throw 0;load(new File([await x.blob()],name+'.mp3'))}catch(e){say('효과음을 불러오지 못했습니다. 인터넷 연결을 확인하세요.',true)}},more);li.querySelector('.nm').remove();$('fx').replaceChildren(li)}
 $('fxsel').onchange=showFx;showFx();
 list();published();ytList();ytFetch();

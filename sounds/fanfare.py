@@ -10,7 +10,7 @@ import sys
 import numpy as np
 from scipy.signal import butter, sosfilt
 
-from drumroll import SR, add, band, cymbal, hall
+from drumroll import SR, add, band, hall
 
 NAMES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 
@@ -49,6 +49,17 @@ def brass(rng, m, dur, power=1.0, swell=False):
         y = np.concatenate([np.zeros(late), y])[:n]
         out += y[:, None] * [np.cos(a), np.sin(a)]
     return out * power * .16
+
+
+def cymbal(rng, dur):
+    t = np.arange(int(dur * SR)) / SR
+    out = np.zeros((len(t), 2))
+    for ch in range(2):
+        noise = rng.standard_normal(len(t))
+        out[:, ch] = band(noise, 5000, 16000) * np.exp(-t / .9) + .9 * band(noise, 1800, 6000) * np.exp(-t / 1.5)
+        for f in rng.uniform(350, 9000, 90):
+            out[:, ch] += .035 * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) * np.exp(-t / rng.uniform(.6, 2.2))
+    return out * np.minimum(1, t / 0.002)[:, None]
 
 
 def snare(rng, hard):

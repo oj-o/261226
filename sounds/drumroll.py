@@ -1,11 +1,11 @@
-"""발표용 북소리를 코드로만 합성합니다. 녹음 샘플은 쓰지 않습니다.
+"""시상 직전에 까는 잔잔한 작은북 소리를 코드로만 합성합니다. 녹음 샘플은 쓰지 않습니다.
 
 설치:  pip install numpy scipy      (MP3로 저장하려면 ffmpeg도 필요, 없으면 WAV로 저장)
 실행:  python drumroll.py                  45초
        python drumroll.py -t 30            전체 길이(초), 30~60
        python drumroll.py -o 북소리.mp3 --seed 7
 
-구성:  큰북이 1~2초 간격으로 천천히 울린다. 점점 크게 → 잠시 잦아듦 → 끝에서 가장 크게 → 한 박 쉼 → 마지막 한 방 → 여운
+구성:  작은북을 1초에 7~8번 고르게 친다. 잔잔하게 시작 → 조금 커짐 → 살짝 잦아듦 → 끝으로 갈수록 고조 → 마지막 한 방 없이 멈춤
 """
 import argparse
 import shutil
@@ -17,36 +17,12 @@ from scipy.io import wavfile
 from scipy.signal import butter, fftconvolve, sosfilt
 
 SR = 48000
-TAIL = 5.0      # 마지막 한 방 뒤 여운(초)
-BEAT = 1.0      # 한 박(초). 늘리면 더 느려진다
+TAIL = 1.6      # 멈춘 뒤 잔향(초)
+SLOW, FAST = 106, 118    # 처음과 끝의 빠르기(BPM, 한 박에 네 번 친다). 줄이면 느려진다
 
 
 def band(x, lo, hi, order=2):
     return sosfilt(butter(order, [lo, hi], "bandpass", fs=SR, output="sos"), x)
-
-
-def drum(rng, freq, dur, decay, bend, click):
-    """북 가죽: 원형 막의 배음비를 쓰고, 친 직후 음이 살짝 내려간다."""
-    t = np.arange(int(dur * SR)) / SR
-    ratios = [1, 1.594, 2.136, 2.296, 2.653, 2.918, 3.156, 3.501]
-    glide = t + bend * 0.03 * (1 - np.exp(-t / 0.03))
-    out = np.zeros_like(t)
-    for i, r in enumerate(ratios):
-        amp = 1 / (1 + i) ** 0.55 * rng.uniform(0.8, 1.2)
-        out += amp * np.sin(2 * np.pi * freq * r * glide) * np.exp(-t / (decay / (1 + 0.55 * i)))
-    stick = band(rng.standard_normal(len(t)), 700, 5000) * np.exp(-t / 0.006)
-    return (out + click * stick) * np.minimum(1, t / 0.0008)
-
-
-def cymbal(rng, dur):
-    t = np.arange(int(dur * SR)) / SR
-    out = np.zeros((len(t), 2))
-    for ch in range(2):
-        noise = rng.standard_normal(len(t))
-        out[:, ch] = band(noise, 5000, 16000) * np.exp(-t / .9) + .9 * band(noise, 1800, 6000) * np.exp(-t / 1.5)
-        for f in rng.uniform(350, 9000, 90):
-            out[:, ch] += .035 * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) * np.exp(-t / rng.uniform(.6, 2.2))
-    return out * np.minimum(1, t / 0.002)[:, None]
 
 
 def add(mix, sound, at, gain, pan=0.0):
@@ -69,63 +45,56 @@ def hall(rng, x, seconds=1.7, wet=0.2):
     return x + wet * np.stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in range(2)], 1)
 
 
-def big_hit(rng, power):
-    """큰북 여러 대를 거의 동시에 친다. 세게 칠수록 북채 소리와 높은 울림이 는다."""
-    out = np.zeros((int(3.2 * SR), 2))
-    # 1 : 1.5 : 2 : 3으로 조율해 북끼리 부딪쳐 떨리는 소리를 막는다
-    for freq, gain, decay, players in ((52, 1.0, .9, 2), (78, .8, .7, 2), (104, .7, .5, 2), (156, .5, .32, 2)):
-        for _ in range(players):
-            y = drum(rng, freq * rng.uniform(.998, 1.002), 3.0, decay, .6, .15 + .55 * power)
-            add(out, y, rng.uniform(0, .012), gain / players, rng.uniform(-.5, .5))
-    # 배음을 더해 작은 스피커에서도 낮은 북이 들리게 한다
-    return np.tanh(out * (1.0 + .9 * power)) / (1.0 + .5 * power)
+def snare(rng, hard):
+    """작은북 한 타: 살살 치면 어둡고 짧게, 세게 치면 울림줄이 밝고 길게 떨린다."""
+    t = np.arange(int(0.3 * SR)) / SR
+    skin = sum(a * np.sin(2 * np.pi * f * rng.uniform(.99, 1.01) * t) * np.exp(-t / d)
+               for f, a, d in [(196, 1.0, .05), (322, .5, .034), (455, .25, .022)])
+    noise = rng.standard_normal(len(t))
+    wires = band(noise, 1400, 4200 + 5000 * hard) * np.exp(-t / (.038 + .035 * hard)) * (1 - np.exp(-t / .0015))
+    stick = band(noise, 900, 3500) * np.exp(-t / .003)
+    return (.5 * skin + (.55 + .5 * hard) * wires + .35 * stick) * np.minimum(1, t / .0008)
 
 
 def make(total, seed):
     rng = np.random.default_rng(seed)
-    hit = total - TAIL
+    end = total - TAIL
     mix = np.zeros((int(total * SR), 2))
-    # 세기 곡선(전체 진행 비율, dB): 커졌다가 줄고, 끝에서 가장 커진다
-    curve = PchipInterpolator([0, .15, .45, .52, .66, .72, 1], [-14, -12, -5, -5, -12, -11, 0])
+    # 세기 곡선(진행 비율, dB): 잔잔하게 커졌다가 조금 줄고, 끝으로 갈수록 고조된다
+    curve = PchipInterpolator([0, .12, .45, .52, .66, .72, 1], [-13, -10, -4, -4, -8.5, -8, 0])
+    accents = ([1, .42, .56, .46, .74, .42, .56, .5], [1, .42, .56, .46, .74, .5, .66, .56])   # 두 박의 16분음표
 
-    # 1초 박을 마지막 한 방에서 거꾸로 센다. 네 박이 한 마디이고, 한 방 직전 한 박은 쉰다
-    for k in range(int(hit / BEAT), 1, -1):
-        t = hit - k * BEAT
-        db = float(curve(t / hit))
-        beat = -k % 4
-        power = (db + 14) / 14
-        accent = {0: 1.0, 1: .55, 2: .8, 3: .55}[beat]
-        accent += (1 - accent) * .6 * max(0, t / hit - .8) / .2     # 끝에서는 모든 박을 힘껏
-        if beat in (1, 3) and db < -7:                              # 조용한 곳은 두 박에 한 번만
-            continue
-        gain = 10 ** (db / 20)
-        add(mix, big_hit(rng, power * accent), t + rng.uniform(0, .008), gain * accent)
-        if beat == 3 and db > -4 and k > 2:                         # 큰 곳에서만 다음 마디로 넘어가는 반 박
-            add(mix, big_hit(rng, power * .4), t + BEAT / 2, gain * .45)
+    t, k = 0.05, 0
+    while t < end:
+        x = t / end
+        db = float(curve(x))
+        power = (db + 13) / 13
+        a = accents[(k // 8) % 4 == 3][k % 8]
+        a += (1 - a) * .25 * power                                  # 고조될수록 고르게 촘촘해진다
+        hand = k % 2
+        add(mix, snare(rng, power * a), max(0, t + rng.normal(0, .003)),
+            10 ** (db / 20) * a * rng.uniform(.9, 1.08), -.12 if hand else .12)
+        t += 60 / (SLOW + (FAST - SLOW) * x) / 4
+        k += 1
 
-    # 마지막 한 방
-    add(mix, big_hit(rng, 1), hit, 1.5)
-    add(mix, drum(rng, 52, 4.0, 1.4, .6, .6), hit, .6)
-    add(mix, cymbal(rng, TAIL), hit, .5)
-
-    mix = hall(rng, mix, 3.4, .34)
-    mix = sosfilt(butter(2, 30, "highpass", fs=SR, output="sos"), mix, axis=0)
-    mix = np.tanh(mix / np.percentile(np.abs(mix), 99.5) * 1.1)      # 부드러운 압축
-    mix *= 10 ** (-3 / 20) / np.abs(mix).max()
-    fade = int(1.5 * SR)
-    mix[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
-    return mix, hit
+    mix = hall(rng, mix, 1.4, .2)
+    mix = sosfilt(butter(2, 90, "highpass", fs=SR, output="sos"), mix, axis=0)
+    mix = np.tanh(mix / np.percentile(np.abs(mix), 99.8) * .8)      # 튀는 타격만 살짝 누른다
+    mix *= 10 ** (-5 / 20) / np.abs(mix).max()
+    fade = int(.4 * SR)
+    mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    return mix
 
 
 def main():
-    p = argparse.ArgumentParser(description="발표용 북소리 합성")
+    p = argparse.ArgumentParser(description="시상 전 작은북 합성")
     p.add_argument("-t", "--seconds", type=float, default=45, help="전체 길이(초), 30~60")
     p.add_argument("-o", "--output", default="drumroll.mp3")
     p.add_argument("--seed", type=int, default=1, help="숫자를 바꾸면 북소리의 결이 달라집니다")
     a = p.parse_args()
     if not 30 <= a.seconds <= 60:
         raise SystemExit("길이는 30~60초로 지정하세요.")
-    x, hit = make(a.seconds, a.seed)
+    x = make(a.seconds, a.seed)
     pcm = (x * 32767).astype("<i2")
     if a.output.lower().endswith(".mp3") and shutil.which("ffmpeg"):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-",
@@ -135,7 +104,7 @@ def main():
             a.output = a.output[:-4] + ".wav"
             print("ffmpeg가 없어 WAV로 저장합니다.")
         wavfile.write(a.output, SR, pcm)
-    print(f"저장 완료: {a.output} ({a.seconds:g}초, 마지막 한 방 {hit:g}초)")
+    print(f"저장 완료: {a.output} ({a.seconds:g}초)")
 
 
 if __name__ == "__main__":
