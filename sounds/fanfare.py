@@ -10,7 +10,7 @@ import sys
 import numpy as np
 from scipy.signal import butter, sosfilt
 
-from drumroll import SR, add, band, cymbal, hall, snare
+from drumroll import SR, add, band, cymbal, hall
 
 NAMES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 
@@ -49,6 +49,15 @@ def brass(rng, m, dur, power=1.0, swell=False):
         y = np.concatenate([np.zeros(late), y])[:n]
         out += y[:, None] * [np.cos(a), np.sin(a)]
     return out * power * .16
+
+
+def snare(rng, hard):
+    """작은북: 가죽 소리 + 울림줄 소리. 세게 칠수록 밝다."""
+    t = np.arange(int(0.22 * SR)) / SR
+    skin = sum(a * np.sin(2 * np.pi * f * rng.uniform(0.985, 1.015) * t) * np.exp(-t / d)
+               for f, a, d in [(188, 1.0, .055), (331, .6, .035), (472, .3, .022)])
+    wires = band(rng.standard_normal(len(t)), 1500, 5500 + 7000 * hard) * np.exp(-t / (.045 + .035 * hard))
+    return (0.55 * skin + (0.7 + 0.9 * hard) * wires) * np.minimum(1, t / 0.0006)
 
 
 def bell(rng, m, dur=2.2):

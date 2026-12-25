@@ -5,7 +5,7 @@
        python drumroll.py -t 30            전체 길이(초), 30~60
        python drumroll.py -o 북소리.mp3 --seed 7
 
-구성:  조용한 연타 → 점점 크게 → 잠시 잦아듦 → 끝으로 갈수록 가장 크게 → 짧은 정적 → 마지막 한 방(심벌) → 여운
+구성:  큰북이 1~2초 간격으로 천천히 울린다. 점점 크게 → 잠시 잦아듦 → 끝에서 가장 크게 → 한 박 쉼 → 마지막 한 방 → 여운
 """
 import argparse
 import shutil
@@ -18,7 +18,7 @@ from scipy.signal import butter, fftconvolve, sosfilt
 
 SR = 48000
 TAIL = 5.0      # 마지막 한 방 뒤 여운(초)
-GAP = 0.45      # 한 방 직전의 정적(초)
+BEAT = 1.0      # 한 박(초). 늘리면 더 느려진다
 
 
 def band(x, lo, hi, order=2):
@@ -36,15 +36,6 @@ def drum(rng, freq, dur, decay, bend, click):
         out += amp * np.sin(2 * np.pi * freq * r * glide) * np.exp(-t / (decay / (1 + 0.55 * i)))
     stick = band(rng.standard_normal(len(t)), 700, 5000) * np.exp(-t / 0.006)
     return (out + click * stick) * np.minimum(1, t / 0.0008)
-
-
-def snare(rng, hard):
-    """작은북: 가죽 소리 + 울림줄 소리. 세게 칠수록 밝다."""
-    t = np.arange(int(0.22 * SR)) / SR
-    skin = sum(a * np.sin(2 * np.pi * f * rng.uniform(0.985, 1.015) * t) * np.exp(-t / d)
-               for f, a, d in [(188, 1.0, .055), (331, .6, .035), (472, .3, .022)])
-    wires = band(rng.standard_normal(len(t)), 1500, 5500 + 7000 * hard) * np.exp(-t / (.045 + .035 * hard))
-    return (0.55 * skin + (0.7 + 0.9 * hard) * wires) * np.minimum(1, t / 0.0006)
 
 
 def cymbal(rng, dur):
@@ -78,63 +69,49 @@ def hall(rng, x, seconds=1.7, wet=0.2):
     return x + wet * np.stack([fftconvolve(x[:, c], ir[:, c])[:len(x)] for c in range(2)], 1)
 
 
+def big_hit(rng, power):
+    """큰북 여러 대를 거의 동시에 친다. 세게 칠수록 북채 소리와 높은 울림이 는다."""
+    out = np.zeros((int(3.2 * SR), 2))
+    # 1 : 1.5 : 2 : 3으로 조율해 북끼리 부딪쳐 떨리는 소리를 막는다
+    for freq, gain, decay, players in ((52, 1.0, .9, 2), (78, .8, .7, 2), (104, .7, .5, 2), (156, .5, .32, 2)):
+        for _ in range(players):
+            y = drum(rng, freq * rng.uniform(.998, 1.002), 3.0, decay, .6, .15 + .55 * power)
+            add(out, y, rng.uniform(0, .012), gain / players, rng.uniform(-.5, .5))
+    # 배음을 더해 작은 스피커에서도 낮은 북이 들리게 한다
+    return np.tanh(out * (1.0 + .9 * power)) / (1.0 + .5 * power)
+
+
 def make(total, seed):
     rng = np.random.default_rng(seed)
     hit = total - TAIL
-    roll_end = hit - GAP
     mix = np.zeros((int(total * SR), 2))
     # 세기 곡선(전체 진행 비율, dB): 커졌다가 줄고, 끝에서 가장 커진다
-    xs, ys = [0, .15, .45, .52, .66, .72, 1], [-15, -12.5, -4.5, -4.5, -11, -11, 0]
-    curve = PchipInterpolator(xs, ys)
-    db = lambda t: float(curve(min(1, t / roll_end)))
-    grow = lambda t: (db(t) + 15) / 15                              # 0 → 1, 속도와 밝기도 따라간다
-    level = lambda t: 10 ** (db(t) / 20) * min(1, t / 1.2 + .15)
+    curve = PchipInterpolator([0, .15, .45, .52, .66, .72, 1], [-14, -12, -5, -5, -12, -11, 0])
 
-    # 작은북 연타: 양손이 번갈아 치고, 간격과 세기가 조금씩 흔들린다
-    bank = [[snare(rng, h) for _ in range(12)] for h in np.linspace(0, 1, 6)]
-    t, k = 0.05, 0
-    while t < roll_end:
-        g = grow(t)
-        hand = k % 2
-        s = bank[min(5, int(g * 5.99))][rng.integers(12)]
-        add(mix, s, t, .6 * level(t) * rng.uniform(.78, 1.1) * (1 if hand else .9), -.18 if hand else .18)
-        t += (1 / (12.5 + 3 * g)) * rng.uniform(.9, 1.1)
-        k += 1
-
-    # 낮은 북 연타: 바닥을 울리는 두구두구
-    toms = [drum(rng, f * rng.uniform(.99, 1.01), .5, .16, .5, .25) for f in (118, 118, 140, 140) for _ in range(3)]
-    t, k = 0.1, 0
-    while t < roll_end:
-        g = grow(t)
-        accent = 1.35 if k % 4 == 0 else .8
-        add(mix, toms[(k % 4) * 3 + rng.integers(3)], t, .5 * level(t) * accent * rng.uniform(.88, 1.1),
-            (-.45, -.15, .15, .45)[k % 4])
-        t += (1 / (5 + 1.8 * g)) * rng.uniform(.975, 1.025)
-        k += 1
-
-    # 큰북: 심장 박동처럼 시작해 간격이 점점 좁아진다
-    t = 0.6
-    while t < roll_end - .1:
-        g = grow(t)
-        add(mix, drum(rng, 62, 1.1, .34, .7, .5), t, .55 * level(t) ** .8 * rng.uniform(.94, 1.05))
-        t += 1.6 - .8 * g
-
-    # 정적: 연타를 짧게 끊는다
-    a, b = int(roll_end * SR), int((roll_end + .05) * SR)
-    mix[a:b] *= np.linspace(1, 0, b - a)[:, None]
-    mix[b:] = 0
+    # 1초 박을 마지막 한 방에서 거꾸로 센다. 네 박이 한 마디이고, 한 방 직전 한 박은 쉰다
+    for k in range(int(hit / BEAT), 1, -1):
+        t = hit - k * BEAT
+        db = float(curve(t / hit))
+        beat = -k % 4
+        power = (db + 14) / 14
+        accent = {0: 1.0, 1: .55, 2: .8, 3: .55}[beat]
+        accent += (1 - accent) * .6 * max(0, t / hit - .8) / .2     # 끝에서는 모든 박을 힘껏
+        if beat in (1, 3) and db < -7:                              # 조용한 곳은 두 박에 한 번만
+            continue
+        gain = 10 ** (db / 20)
+        add(mix, big_hit(rng, power * accent), t + rng.uniform(0, .008), gain * accent)
+        if beat == 3 and db > -4 and k > 2:                         # 큰 곳에서만 다음 마디로 넘어가는 반 박
+            add(mix, big_hit(rng, power * .4), t + BEAT / 2, gain * .45)
 
     # 마지막 한 방
-    for f, g in ((55, 1.5), (72, 1.2), (118, 1.0)):
-        add(mix, drum(rng, f, 2.6, .6, .9, .8), hit, g)
-    add(mix, snare(rng, 1), hit, 2.2)
-    add(mix, cymbal(rng, TAIL), hit, 1.5)
+    add(mix, big_hit(rng, 1), hit, 1.5)
+    add(mix, drum(rng, 52, 4.0, 1.4, .6, .6), hit, .6)
+    add(mix, cymbal(rng, TAIL), hit, .5)
 
-    mix = hall(rng, mix)
-    mix = sosfilt(butter(2, 32, "highpass", fs=SR, output="sos"), mix, axis=0)
-    loud = np.sqrt((mix[int((roll_end - 3) * SR):int(roll_end * SR)] ** 2).mean())
-    mix = np.tanh(mix / loud * .26)                                 # 연타 끝부분을 기준으로 부드럽게 압축
-    mix *= 10 ** (-4 / 20) / np.abs(mix).max()
+    mix = hall(rng, mix, 3.4, .34)
+    mix = sosfilt(butter(2, 30, "highpass", fs=SR, output="sos"), mix, axis=0)
+    mix = np.tanh(mix / np.percentile(np.abs(mix), 99.5) * 1.1)      # 부드러운 압축
+    mix *= 10 ** (-3 / 20) / np.abs(mix).max()
     fade = int(1.5 * SR)
     mix[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
     return mix, hit
@@ -144,7 +121,7 @@ def main():
     p = argparse.ArgumentParser(description="발표용 북소리 합성")
     p.add_argument("-t", "--seconds", type=float, default=45, help="전체 길이(초), 30~60")
     p.add_argument("-o", "--output", default="drumroll.mp3")
-    p.add_argument("--seed", type=int, default=1, help="숫자를 바꾸면 연타의 결이 달라집니다")
+    p.add_argument("--seed", type=int, default=1, help="숫자를 바꾸면 북소리의 결이 달라집니다")
     a = p.parse_args()
     if not 30 <= a.seconds <= 60:
         raise SystemExit("길이는 30~60초로 지정하세요.")
